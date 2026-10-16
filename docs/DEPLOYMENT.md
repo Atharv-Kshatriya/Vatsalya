@@ -27,7 +27,8 @@
   - `VITE_DEMO_MODE`: `true` for demo environment, `false` for live pilot.
 
 ## 3. Production Deployment Status
-- **Live Production URL**: [https://web-tan-two-lun7rfoko8.vercel.app](https://web-tan-two-lun7rfoko8.vercel.app)
+- **Primary Clean URL**: [https://vatsalya-lite.vercel.app](https://vatsalya-lite.vercel.app)
+- **Alternate Clean URL**: [https://vatsalya2.vercel.app](https://vatsalya2.vercel.app)
 - **Deployment Target**: Vercel (Production)
 - **Headers & CSP**: Configured via `web/vercel.json` and `web/public/_headers`
 - **PWA Service Worker**: Active and caching app shell offline.
