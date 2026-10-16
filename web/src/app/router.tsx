@@ -22,6 +22,7 @@ import { BaselineCheckPage } from '../pages/BaselineCheckPage';
 import { TeachModePage } from '../pages/TeachModePage';
 import { PlanOverviewPage } from '../pages/PlanOverviewPage';
 import { QuickLogPage } from '../pages/QuickLogPage';
+import { SafeguardingConsolePage } from '../pages/SafeguardingConsolePage';
 
 export const router = createBrowserRouter([
   {
@@ -137,6 +138,10 @@ export const router = createBrowserRouter([
       {
         path: 'groups',
         element: <CoordinatorGroupsPage />,
+      },
+      {
+        path: 'urgent',
+        element: <SafeguardingConsolePage />,
       },
     ],
   },

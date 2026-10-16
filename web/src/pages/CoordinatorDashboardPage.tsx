@@ -1,26 +1,53 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Users, AlertCircle, CheckCircle, Clock } from 'lucide-react';
+import { Users, AlertCircle, CheckCircle, Clock, ShieldAlert, LayoutDashboard } from 'lucide-react';
+import { useAuth } from '../features/auth/AuthContext';
 
 export const CoordinatorDashboardPage: React.FC = () => {
+  const { profile } = useAuth();
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-display font-bold text-2xl sm:text-3xl text-primary-deep">
-            Coordinator Dashboard
+            Coordinator Portal
           </h1>
-          <p className="text-xs text-ink-muted">Assigned Village: Demo Village A • Last updated: Just now</p>
+          <p className="text-xs text-ink-muted">Assigned Village: Demo Village A • Live System State</p>
         </div>
 
-        <div className="flex items-center gap-3">
+        {/* Coordinator Section Navigation */}
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/coord"
+            className="px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold shadow-sm flex items-center gap-1.5 min-h-[40px]"
+          >
+            <LayoutDashboard className="w-3.5 h-3.5" />
+            <span>Dashboard</span>
+          </Link>
+          <Link
+            to="/coord/groups"
+            className="px-3.5 py-2 rounded-xl border border-line bg-surface hover:bg-cream text-xs font-semibold text-ink flex items-center gap-1.5 min-h-[40px]"
+          >
+            <Users className="w-3.5 h-3.5 text-primary" />
+            <span>Groups</span>
+          </Link>
           <Link
             to="/coord/volunteers"
-            className="px-4 py-2 rounded-full border border-line bg-surface hover:bg-cream text-xs font-semibold text-ink transition-colors min-h-[40px] flex items-center gap-2"
+            className="px-3.5 py-2 rounded-xl border border-line bg-surface hover:bg-cream text-xs font-semibold text-ink flex items-center gap-1.5 min-h-[40px]"
           >
             <Clock className="w-3.5 h-3.5 text-accent-text" />
-            <span>1 Volunteer Pending Approval</span>
+            <span>Volunteers</span>
           </Link>
+          {profile?.safeguarding_lead && (
+            <Link
+              to="/coord/urgent"
+              className="px-3.5 py-2 rounded-xl border border-danger/30 bg-danger/10 hover:bg-danger/20 text-xs font-bold text-danger flex items-center gap-1.5 min-h-[40px]"
+            >
+              <ShieldAlert className="w-3.5 h-3.5" />
+              <span>Urgent Console</span>
+            </Link>
+          )}
         </div>
       </div>
 

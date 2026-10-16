@@ -1,16 +1,60 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PhoneCall, MessageSquare, AlertTriangle, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { enqueue } from '../lib/outbox';
+import { useAuth } from '../features/auth/AuthContext';
+import { supabase } from '../lib/supabase';
 
 export const UrgentConcernPage: React.FC = () => {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const [category, setCategory] = useState('danger');
   const [description, setDescription] = useState('');
   const [familyContact, setFamilyContact] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [villageId, setVillageId] = useState<string>('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  React.useEffect(() => {
+    // Attempt to load volunteer's active village
+    const fetchVillage = async () => {
+      if (!user) return;
+      const { data } = await supabase
+        .from('volunteer_villages')
+        .select('village_id')
+        .eq('profile_id', user.id)
+        .limit(1);
+
+      if (data && data.length > 0) {
+        setVillageId(data[0].village_id);
+      } else {
+        // Fallback demo village
+        setVillageId('c0000000-0000-0000-0000-000000000001');
+      }
+    };
+    fetchVillage();
+  }, [user]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    const concernId = crypto.randomUUID();
+    const payload = {
+      id: concernId,
+      village_id: villageId || 'c0000000-0000-0000-0000-000000000001',
+      category,
+      description,
+      family_contact_hint: familyContact || null,
+      status: 'open',
+      raised_by: user?.id,
+      created_at: new Date().toISOString(),
+      due_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    };
+
+    // Priority 0: urgent concerns are ALWAYS top priority in the outbox
+    await enqueue('urgent_concerns', payload, 0);
+
+    setIsSubmitting(false);
     setSubmitted(true);
   };
 
@@ -126,10 +170,11 @@ export const UrgentConcernPage: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-full bg-danger text-white font-bold text-sm shadow hover:brightness-110 active:scale-[0.99] transition-all min-h-[48px] flex items-center justify-center gap-2"
+              disabled={isSubmitting}
+              className="w-full py-3.5 rounded-full bg-danger text-white font-bold text-sm shadow hover:brightness-110 active:scale-[0.99] transition-all min-h-[48px] flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <ShieldCheck className="w-4 h-4" />
-              <span>{t('urgent.submit')}</span>
+              <span>{isSubmitting ? 'Recording...' : t('urgent.submit')}</span>
             </button>
           </form>
 
