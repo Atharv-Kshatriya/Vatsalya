@@ -24,6 +24,7 @@ import { PlanOverviewPage } from '../pages/PlanOverviewPage';
 import { QuickLogPage } from '../pages/QuickLogPage';
 import { SafeguardingConsolePage } from '../pages/SafeguardingConsolePage';
 import { PassportPrintPage } from '../pages/PassportPrintPage';
+import { ChildTransferPage } from '../pages/ChildTransferPage';
 
 export const router = createBrowserRouter([
   {
@@ -93,6 +94,10 @@ export const router = createBrowserRouter([
       {
         path: 'children/new',
         element: <NewChildPage />,
+      },
+      {
+        path: 'transfer',
+        element: <ChildTransferPage />,
       },
       {
         path: 'children/:id',

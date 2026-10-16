@@ -67,6 +67,36 @@ export const VolunteerHomePage: React.FC = () => {
           </Link>
         </div>
       </div>
+
+      {/* Quick Field Actions */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+        <Link
+          to="/app/transfer"
+          className="p-4 rounded-xl border border-primary/20 bg-surface hover:border-primary/50 shadow-sm flex items-center justify-between transition-all"
+        >
+          <div>
+            <div className="font-bold text-sm text-primary-deep flex items-center gap-1.5 mb-0.5">
+              <span>⇄ Transfer Migrant Child</span>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint text-primary">Cross-Village</span>
+            </div>
+            <p className="text-xs text-ink-muted">Look up a child's case code from another village</p>
+          </div>
+          <span className="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-primary font-bold">→</span>
+        </Link>
+
+        <Link
+          to="/app/children/new"
+          className="p-4 rounded-xl border border-line bg-surface hover:border-primary/50 shadow-sm flex items-center justify-between transition-all"
+        >
+          <div>
+            <div className="font-bold text-sm text-ink mb-0.5">
+              + Register New Child (Consent-First)
+            </div>
+            <p className="text-xs text-ink-muted">Capture parent permission & initial baseline</p>
+          </div>
+          <span className="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-ink-muted font-bold">→</span>
+        </Link>
+      </div>
     </div>
   );
 };

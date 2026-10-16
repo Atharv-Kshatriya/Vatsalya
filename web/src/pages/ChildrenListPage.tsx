@@ -16,13 +16,21 @@ export const ChildrenListPage: React.FC = () => {
           <p className="text-xs text-ink-muted">Assigned Village: Demo Village A • 6 Active Children</p>
         </div>
 
-        <Link
-          to="/app/children/new"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary hover:bg-primary-hover text-white font-semibold text-sm shadow-sm transition-all min-h-[48px]"
-        >
-          <UserPlus className="w-4 h-4" />
-          <span>{t('child.addNew')}</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            to="/app/transfer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-primary/30 bg-mint/40 hover:bg-mint text-primary-deep font-bold text-xs shadow-sm transition-all min-h-[44px]"
+          >
+            <span>⇄ Transfer Migrant Child</span>
+          </Link>
+          <Link
+            to="/app/children/new"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-white font-semibold text-xs shadow-sm transition-all min-h-[44px]"
+          >
+            <UserPlus className="w-4 h-4" />
+            <span>{t('child.addNew')}</span>
+          </Link>
+        </div>
       </div>
 
       {/* Search and filters */}

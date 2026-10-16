@@ -4,9 +4,11 @@ import { supabase } from '../lib/supabase';
 import { PublicNavbar } from '../components/layout/PublicNavbar';
 import { DemoRibbon } from '../components/feedback/DemoRibbon';
 import { LogIn, AlertCircle } from 'lucide-react';
+import { useAuth } from '../features/auth/AuthContext';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
+  const { loginAsDemo } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -104,7 +106,7 @@ export const LoginPage: React.FC = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@example.org"
+                placeholder="volunteer1@demo.example"
                 className="w-full px-4 py-3 rounded-input border border-line bg-cream/40 focus:bg-surface focus:border-primary text-sm min-h-[48px]"
               />
             </div>
@@ -134,7 +136,61 @@ export const LoginPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-line text-center text-xs text-ink-muted">
+          {/* 1-Click Demo Quick Sign-in for Evaluators */}
+          <div className="mt-6 pt-5 border-t border-line space-y-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-ink uppercase tracking-wider text-[11px]">
+                Instant Demo Access
+              </span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-peach text-accent-text font-bold">
+                DEMO MODE
+              </span>
+            </div>
+
+            <p className="text-[11px] text-ink-muted leading-relaxed">
+              Explore VATSALYA immediately using one of the pre-configured synthetic demo roles:
+            </p>
+
+            <div className="grid grid-cols-1 gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  loginAsDemo('volunteer');
+                  navigate('/app');
+                }}
+                className="w-full py-2.5 px-3 rounded-xl border border-primary/20 bg-primary/5 hover:bg-primary/10 text-primary-deep text-xs font-bold flex items-center justify-between transition-colors min-h-[44px]"
+              >
+                <span>Volunteer (Savitri) • Daily Plan & Teach</span>
+                <span className="text-[10px] font-mono text-primary font-semibold">volunteer1@demo.example</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  loginAsDemo('coordinator');
+                  navigate('/coord');
+                }}
+                className="w-full py-2.5 px-3 rounded-xl border border-primary/20 bg-mint/40 hover:bg-mint text-primary-deep text-xs font-bold flex items-center justify-between transition-colors min-h-[44px]"
+              >
+                <span>Coordinator (Deepa) • Safeguarding Lead</span>
+                <span className="text-[10px] font-mono text-primary font-semibold">coordinator@demo.example</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  loginAsDemo('pending');
+                  navigate('/pending');
+                }}
+                className="w-full py-2.5 px-3 rounded-xl border border-line bg-cream hover:bg-surface text-ink text-xs font-semibold flex items-center justify-between transition-colors min-h-[44px]"
+              >
+                <span>Pending Volunteer (Ramesh) • Pending State</span>
+                <span className="text-[10px] font-mono text-ink-muted">pending@demo.example</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-6 pt-5 border-t border-line text-center text-xs text-ink-muted">
             <span>Want to teach in your village? </span>
             <Link to="/apply" className="font-semibold text-primary hover:underline">
               Apply as Volunteer

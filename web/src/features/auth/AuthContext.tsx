@@ -24,6 +24,7 @@ interface AuthContextType {
   loading: boolean;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
+  loginAsDemo: (role: 'volunteer' | 'coordinator' | 'pending' | 'admin') => void;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -33,6 +34,7 @@ const AuthContext = createContext<AuthContextType>({
   loading: true,
   signOut: async () => {},
   refreshProfile: async () => {},
+  loginAsDemo: () => {},
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -41,6 +43,70 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const lastActiveRef = useRef<number>(Date.now());
+
+  const loginAsDemo = (role: 'volunteer' | 'coordinator' | 'pending' | 'admin') => {
+    let mockProfile: UserProfile;
+    let mockEmail: string;
+
+    if (role === 'volunteer') {
+      mockEmail = 'volunteer1@demo.example';
+      mockProfile = {
+        id: 'u0000000-0000-0000-0000-000000000001',
+        full_name: 'Savitri (Demo Volunteer)',
+        role: 'volunteer',
+        status: 'active',
+        safeguarding_lead: false,
+        conduct_signed_at: new Date().toISOString(),
+        orientation_done_at: new Date().toISOString(),
+        created_at: new Date().toISOString(),
+      };
+    } else if (role === 'coordinator') {
+      mockEmail = 'coordinator@demo.example';
+      mockProfile = {
+        id: 'u0000000-0000-0000-0000-000000000002',
+        full_name: 'Deepa (Demo Coordinator & Safeguarding Lead)',
+        role: 'coordinator',
+        status: 'active',
+        safeguarding_lead: true,
+        conduct_signed_at: new Date().toISOString(),
+        orientation_done_at: new Date().toISOString(),
+        created_at: new Date().toISOString(),
+      };
+    } else if (role === 'pending') {
+      mockEmail = 'pending@demo.example';
+      mockProfile = {
+        id: 'u0000000-0000-0000-0000-000000000003',
+        full_name: 'Ramesh (Pending Volunteer)',
+        role: 'volunteer',
+        status: 'pending',
+        safeguarding_lead: false,
+        created_at: new Date().toISOString(),
+      };
+    } else {
+      mockEmail = 'admin@demo.example';
+      mockProfile = {
+        id: 'u0000000-0000-0000-0000-000000000004',
+        full_name: 'Anand (Demo Admin)',
+        role: 'admin',
+        status: 'active',
+        safeguarding_lead: true,
+        created_at: new Date().toISOString(),
+      };
+    }
+
+    const mockUser: any = {
+      id: mockProfile.id,
+      email: mockEmail,
+      app_metadata: {},
+      user_metadata: { full_name: mockProfile.full_name },
+      aud: 'authenticated',
+      created_at: new Date().toISOString(),
+    };
+
+    localStorage.setItem('vatsalya_demo_auth', JSON.stringify({ user: mockUser, profile: mockProfile }));
+    setUser(mockUser);
+    setProfile(mockProfile);
+  };
 
   const fetchProfile = async (userId: string) => {
     try {
@@ -82,10 +148,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setSession(null);
       setProfile(null);
       localStorage.removeItem('vatsalya_key');
+      localStorage.removeItem('vatsalya_demo_auth');
     }
   };
 
   useEffect(() => {
+    // Check if demo session is stored
+    const stored = localStorage.getItem('vatsalya_demo_auth');
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        setUser(parsed.user);
+        setProfile(parsed.profile);
+        setLoading(false);
+        return;
+      } catch {}
+    }
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
@@ -143,7 +222,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [profile]);
 
   return (
-    <AuthContext.Provider value={{ user, session, profile, loading, signOut, refreshProfile }}>
+    <AuthContext.Provider value={{ user, session, profile, loading, signOut, refreshProfile, loginAsDemo }}>
       {children}
     </AuthContext.Provider>
   );
