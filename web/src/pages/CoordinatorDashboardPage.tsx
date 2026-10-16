@@ -39,6 +39,27 @@ export const CoordinatorDashboardPage: React.FC = () => {
             <Clock className="w-3.5 h-3.5 text-accent-text" />
             <span>Volunteers</span>
           </Link>
+          <Link
+            to="/coord/analytics"
+            className="px-3.5 py-2 rounded-xl border border-line bg-surface hover:bg-cream text-xs font-semibold text-ink flex items-center gap-1.5 min-h-[40px]"
+          >
+            <LayoutDashboard className="w-3.5 h-3.5 text-primary" />
+            <span>State Analytics</span>
+          </Link>
+          <Link
+            to="/coord/partners"
+            className="px-3.5 py-2 rounded-xl border border-line bg-surface hover:bg-cream text-xs font-semibold text-ink flex items-center gap-1.5 min-h-[40px]"
+          >
+            <Users className="w-3.5 h-3.5 text-primary" />
+            <span>NGO Partners</span>
+          </Link>
+          <Link
+            to="/app/transfer"
+            className="px-3.5 py-2 rounded-xl border border-line bg-surface hover:bg-cream text-xs font-semibold text-ink flex items-center gap-1.5 min-h-[40px]"
+          >
+            <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Record Transfer</span>
+          </Link>
           {profile?.safeguarding_lead && (
             <Link
               to="/coord/urgent"

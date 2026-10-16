@@ -15,10 +15,10 @@ export const PublicNavbar: React.FC = () => {
 
   const navLinks = [
     { name: t('nav.home'), path: '/' },
-    { name: t('nav.about'), path: '/about' },
+    { name: 'Partners & NGOs', path: '/partners' },
+    { name: 'State Analytics', path: '/analytics' },
+    { name: 'Verify Volunteer', path: '/verify-certificate' },
     { name: t('nav.volunteers'), path: '/volunteers' },
-    { name: t('nav.partners'), path: '/partners' },
-    { name: t('nav.resources'), path: '/resources' },
   ];
 
   return (

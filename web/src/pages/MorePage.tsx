@@ -64,6 +64,54 @@ export const MorePage: React.FC = () => {
           <span className="text-xs text-success font-semibold px-2.5 py-1 bg-mint rounded-full">Configured</span>
         </div>
 
+        {/* Transfer Migrant Child */}
+        <button
+          onClick={() => navigate('/app/transfer')}
+          className="w-full py-4 flex items-center justify-between hover:text-primary transition-colors text-left"
+        >
+          <span className="flex items-center gap-3">
+            <ShieldCheck className="w-5 h-5 text-primary" />
+            <span>Transfer Migrant Child (Case Code)</span>
+          </span>
+          <span className="text-xs text-primary font-semibold">⇄ Transfer</span>
+        </button>
+
+        {/* Partner Referrals */}
+        <button
+          onClick={() => navigate('/app/partners')}
+          className="w-full py-4 flex items-center justify-between hover:text-primary transition-colors text-left"
+        >
+          <span className="flex items-center gap-3">
+            <Globe className="w-5 h-5 text-accent-text" />
+            <span>NGO Partner Referral Network</span>
+          </span>
+          <span className="text-xs text-accent-text font-semibold">Active</span>
+        </button>
+
+        {/* State Analytics */}
+        <button
+          onClick={() => navigate('/app/analytics')}
+          className="w-full py-4 flex items-center justify-between hover:text-primary transition-colors text-left"
+        >
+          <span className="flex items-center gap-3">
+            <Clock className="w-5 h-5 text-primary" />
+            <span>Maharashtra Migration Analytics</span>
+          </span>
+          <span className="text-xs text-primary font-semibold">View</span>
+        </button>
+
+        {/* Public Certificate */}
+        <button
+          onClick={() => navigate('/verify-certificate')}
+          className="w-full py-4 flex items-center justify-between hover:text-primary transition-colors text-left"
+        >
+          <span className="flex items-center gap-3">
+            <ShieldCheck className="w-5 h-5 text-emerald-600" />
+            <span>Verify Volunteer Certificate</span>
+          </span>
+          <span className="text-xs text-emerald-700 font-semibold">VAT-2026</span>
+        </button>
+
         {/* Sign Out */}
         <button
           onClick={handleSignOut}

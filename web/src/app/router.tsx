@@ -25,6 +25,8 @@ import { QuickLogPage } from '../pages/QuickLogPage';
 import { SafeguardingConsolePage } from '../pages/SafeguardingConsolePage';
 import { PassportPrintPage } from '../pages/PassportPrintPage';
 import { ChildTransferPage } from '../pages/ChildTransferPage';
+import { StateAnalyticsPage } from '../pages/StateAnalyticsPage';
+import { CertificateVerifyPage } from '../pages/CertificateVerifyPage';
 
 export const router = createBrowserRouter([
   {
@@ -42,6 +44,18 @@ export const router = createBrowserRouter([
   {
     path: '/partners',
     element: <PartnersPage />,
+  },
+  {
+    path: '/analytics',
+    element: <StateAnalyticsPage />,
+  },
+  {
+    path: '/verify-certificate',
+    element: <CertificateVerifyPage />,
+  },
+  {
+    path: '/verify/:certId',
+    element: <CertificateVerifyPage />,
   },
   {
     path: '/about',
@@ -128,6 +142,14 @@ export const router = createBrowserRouter([
         element: <MorePage />,
       },
       {
+        path: 'analytics',
+        element: <StateAnalyticsPage />,
+      },
+      {
+        path: 'partners',
+        element: <PartnersPage />,
+      },
+      {
         path: 'urgent',
         element: <UrgentConcernPage />,
       },
@@ -156,6 +178,14 @@ export const router = createBrowserRouter([
       {
         path: 'urgent',
         element: <SafeguardingConsolePage />,
+      },
+      {
+        path: 'analytics',
+        element: <StateAnalyticsPage />,
+      },
+      {
+        path: 'partners',
+        element: <PartnersPage />,
       },
     ],
   },
