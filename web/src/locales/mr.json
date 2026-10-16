@@ -1,0 +1,22 @@
+{
+  "_comment": "TODO(human): Native Marathi review of all strings before production use. Missing keys fall back to English.",
+  "app": {
+    "name": "वात्सल्य (VATSALYA)",
+    "tagline": "प्रत्येक मूल महत्त्वाचे आहे"
+  },
+  "nav": {
+    "home": "मुख्यपृष्ठ",
+    "about": "माहिती",
+    "volunteers": "स्वयंसेवकांसाठी",
+    "login": "लॉगिन",
+    "join": "स्वयंसेवक व्हा",
+    "reportConcern": "बाल सुरक्षा संपर्क (१०९८ वर कॉल करा)",
+    "today": "आज",
+    "children": "मुले",
+    "log": "नोंद",
+    "more": "अधिक"
+  },
+  "greeting": "नमस्ते, {{name}}. आजचे नियोजन येथे आहे.",
+  "offline": "तुम्ही ऑफलाइन आहात. तुमचे काम या फोनवर सुरक्षित आहे.",
+  "synced": "सर्व काम सेव्ह आणि सिंक झाले आहे."
+}

@@ -1,0 +1,44 @@
+:root {
+  /* Brand */
+  --color-primary: #006B62;
+  --color-primary-hover: #005A53;
+  --color-primary-deep: #064E49;
+  --color-accent: #F59E0B;          /* saffron: shapes, icons, underlines ONLY */
+  --color-accent-text: #B45309;     /* use for any amber text or small accent */
+  --color-success: #18794E;
+
+  /* Surfaces and text */
+  --color-bg: #FFF9EF;
+  --color-surface: #FFFFFF;
+  --color-border: #EEE7DA;
+  --color-text: #173B3A;
+  --color-text-muted: #647573;      /* 14px and above only */
+
+  /* Tints */
+  --tint-mint: #E7F5EF;
+  --tint-sky: #E8F3FA;
+  --tint-peach: #FFF0DC;
+
+  /* Status */
+  --color-danger: #B42318;
+  --tint-danger: #FDECEA;
+  --color-info: #1D6FA5;
+
+  /* Role accents */
+  --role-volunteer-bg: #E7F5EF;   --role-volunteer-fg: #18794E;
+  --role-coordinator-bg: #E8F3FA; --role-coordinator-fg: #1D6FA5;
+  --role-partner-bg: #EEEAFB;     --role-partner-fg: #5B4BB7;
+  --role-district-bg: #FFF0DC;    --role-district-fg: #9A5500;
+
+  /* Shape and depth */
+  --radius-card: 20px;
+  --radius-input: 14px;
+  --radius-pill: 999px;
+  --shadow-card: 0 8px 24px rgba(23, 59, 58, 0.08);
+  --shadow-raised: 0 16px 40px rgba(23, 59, 58, 0.12);
+  --focus-ring: 0 0 0 3px #FFF9EF, 0 0 0 6px #006B62;
+
+  /* Spacing (4px base) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+}

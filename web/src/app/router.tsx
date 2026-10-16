@@ -1,0 +1,102 @@
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { HomePage } from '../pages/HomePage';
+import { SafetyPage } from '../pages/SafetyPage';
+import { PrivacyPage } from '../pages/PrivacyPage';
+import { LoginPage } from '../pages/LoginPage';
+import { ApplyPage } from '../pages/ApplyPage';
+import { PendingPage } from '../pages/PendingPage';
+import { PartnersPage } from '../pages/PartnersPage';
+import { AppShell } from '../components/layout/AppShell';
+import { VolunteerHomePage } from '../pages/VolunteerHomePage';
+import { ChildrenListPage } from '../pages/ChildrenListPage';
+import { SyncPage } from '../pages/SyncPage';
+import { MorePage } from '../pages/MorePage';
+import { UrgentConcernPage } from '../pages/UrgentConcernPage';
+import { CoordinatorDashboardPage } from '../pages/CoordinatorDashboardPage';
+
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <HomePage />,
+  },
+  {
+    path: '/safety',
+    element: <SafetyPage />,
+  },
+  {
+    path: '/privacy',
+    element: <PrivacyPage />,
+  },
+  {
+    path: '/partners',
+    element: <PartnersPage />,
+  },
+  {
+    path: '/about',
+    element: <PartnersPage />,
+  },
+  {
+    path: '/volunteers',
+    element: <ApplyPage />,
+  },
+  {
+    path: '/resources',
+    element: <PartnersPage />,
+  },
+  {
+    path: '/login',
+    element: <LoginPage />,
+  },
+  {
+    path: '/apply',
+    element: <ApplyPage />,
+  },
+  {
+    path: '/pending',
+    element: <PendingPage />,
+  },
+  {
+    path: '/app',
+    element: <AppShell userRole="volunteer" />,
+    children: [
+      {
+        index: true,
+        element: <VolunteerHomePage />,
+      },
+      {
+        path: 'children',
+        element: <ChildrenListPage />,
+      },
+      {
+        path: 'sync',
+        element: <SyncPage />,
+      },
+      {
+        path: 'more',
+        element: <MorePage />,
+      },
+      {
+        path: 'urgent',
+        element: <UrgentConcernPage />,
+      },
+    ],
+  },
+  {
+    path: '/coord',
+    element: <AppShell userRole="coordinator" />,
+    children: [
+      {
+        index: true,
+        element: <CoordinatorDashboardPage />,
+      },
+      {
+        path: 'volunteers',
+        element: <CoordinatorDashboardPage />,
+      },
+    ],
+  },
+  {
+    path: '*',
+    element: <Navigate to="/" replace />,
+  },
+]);

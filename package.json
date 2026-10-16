@@ -1,0 +1,24 @@
+{
+  "name": "vatsalya",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm --filter web lint",
+    "typecheck": "pnpm --filter web typecheck",
+    "test": "vitest run web/src/lib/planner web/src/styles",
+    "test:rls": "vitest run supabase/tests/rls.test.ts",
+    "test:e2e": "pnpm --filter web test:e2e",
+    "seed:content": "tsx scripts/seed-content.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "dotenv": "^16.4.7",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.8"
+  }
+}

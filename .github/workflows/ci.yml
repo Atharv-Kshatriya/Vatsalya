@@ -1,0 +1,26 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test            # unit and contrast tests
+      - uses: supabase/setup-cli@v1
+      - run: supabase start
+      - run: pnpm test:rls        # supabase/tests/rls.test.ts
+      - run: pnpm --filter web build
+      - name: No secrets in the bundle
+        run: "! grep -R \"service_role\" web/dist"
+      - run: pnpm --filter web exec playwright install --with-deps chromium
+      - run: pnpm test:e2e

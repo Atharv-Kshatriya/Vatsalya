@@ -1,0 +1,108 @@
+{
+  "app": {
+    "name": "VATSALYA",
+    "tagline": "Every Child Matters"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "volunteers": "For Volunteers",
+    "coordinators": "For Coordinators",
+    "partners": "For Partners",
+    "resources": "Resources",
+    "login": "Login",
+    "join": "Join as a Volunteer",
+    "reportConcern": "Report a child safety concern (Call 1098)",
+    "today": "Today",
+    "children": "Children",
+    "log": "Log",
+    "more": "More",
+    "dashboard": "Dashboard",
+    "groups": "Groups",
+    "content": "Content",
+    "urgent": "Urgent",
+    "sync": "Sync"
+  },
+  "greeting": "Namaste, {{name}}. Here is your day.",
+  "offline": "You are offline. Your work is saved on this phone.",
+  "synced": "All your work is saved and sent.",
+  "pendingSync": "Sync in progress...",
+  "consent": {
+    "blocker": "Before we ask anything about the child, we need the family's permission.",
+    "step0": "Step 0: Family Consent",
+    "givenBy": "Consent Given By",
+    "givenByName": "Guardian / Parent Full Name",
+    "method": "Consent Method",
+    "spoken": "Spoken (Verbal)",
+    "written": "Written Signature",
+    "thumbprint": "Thumbprint (Witness Required)",
+    "witnessName": "Witness Full Name",
+    "language": "Consent Language",
+    "confirmText": "I confirm that the parent/caregiver has been informed about the learning programme and consented voluntarily.",
+    "withdraw": "Withdraw Consent",
+    "withdrawConfirm": "Withdrawing consent will permanently remove personal details and deactivate records for this child."
+  },
+  "child": {
+    "firstName": "Child First Name or Alias",
+    "birthYear": "Birth Year (Approximate)",
+    "homeLanguage": "Home Language",
+    "group": "Assigned Group",
+    "save": "Save Child",
+    "addNew": "Add Child",
+    "baseline": "Baseline Assessment",
+    "passport": "Learning Passport",
+    "caseCode": "Case Code"
+  },
+  "urgent": {
+    "button": "Urgent Concern",
+    "prompt": "Is a child in danger right now? Call 1098 or 112, then tell us.",
+    "call1098": "Call 1098 (Childline)",
+    "call112": "Call 112 (Emergency)",
+    "smsFallback": "Text Safeguarding Lead (SMS)",
+    "offlineNotice": "Offline? Your report is saved at top priority.",
+    "category": "Category",
+    "description": "What did you see or hear? (Minimal details, no child name required)",
+    "familyContact": "How can we reach the family? (Optional hint)",
+    "submit": "Send to Safeguarding Lead",
+    "staySafeGuidance": "Guidance: Stay with the child where it is safe with another adult. Do not interrogate the child. Never promise secrecy."
+  },
+  "plan": {
+    "ready": "Today's plan is ready",
+    "startTeaching": "Start Teaching",
+    "bring": "Materials to Bring",
+    "missingLesson": "No lesson written for this skill yet. Ask your coordinator.",
+    "swap": "Swap Activity",
+    "step": "Step {{current}} of {{total}}",
+    "say": "Say",
+    "do": "Do",
+    "timer": "Timer",
+    "nextStep": "Next Step",
+    "finishTeach": "Complete Lesson & Log Attendance",
+    "stuck": "Need Help?"
+  },
+  "log": {
+    "title": "Quick Session Log (30 Seconds)",
+    "attendance": "Attendance",
+    "present": "Present",
+    "absent": "Absent",
+    "progress": "Progress in Today's Skill",
+    "notYet": "Needs help",
+    "practising": "Practising",
+    "gotIt": "Got it",
+    "notes": "Session Notes / Mood",
+    "submit": "Save & Generate Tomorrow's Plan"
+  },
+  "empty": {
+    "children": "Nothing here yet. Add your first child.",
+    "groups": "No groups assigned yet.",
+    "concerns": "No active urgent concerns."
+  },
+  "error": {
+    "generic": "That did not go through. Your work is safe. Try again.",
+    "accessDenied": "You do not have access to this record."
+  },
+  "returned": "A quick correction is needed. Tap to see the note.",
+  "demo": {
+    "ribbon": "DEMO DATA — Synthetic Test Environment"
+  }
+}
