@@ -16,6 +16,7 @@ import '@fontsource/noto-sans-devanagari/500.css';
 import '@fontsource/noto-sans-devanagari/700.css';
 import '@fontsource/kalam/400.css';
 
+import { AuthProvider } from './features/auth/AuthContext';
 import './styles/global.css';
 import './lib/i18n';
 
@@ -31,7 +32,9 @@ const queryClient = new QueryClient({
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
     </QueryClientProvider>
   </React.StrictMode>
 );

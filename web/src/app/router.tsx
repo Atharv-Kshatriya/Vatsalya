@@ -12,7 +12,9 @@ import { ChildrenListPage } from '../pages/ChildrenListPage';
 import { SyncPage } from '../pages/SyncPage';
 import { MorePage } from '../pages/MorePage';
 import { UrgentConcernPage } from '../pages/UrgentConcernPage';
+import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { CoordinatorDashboardPage } from '../pages/CoordinatorDashboardPage';
+import { CoordinatorVolunteersPage } from '../pages/CoordinatorVolunteersPage';
 
 export const router = createBrowserRouter([
   {
@@ -57,7 +59,11 @@ export const router = createBrowserRouter([
   },
   {
     path: '/app',
-    element: <AppShell userRole="volunteer" />,
+    element: (
+      <ProtectedRoute allowedRoles={['volunteer', 'coordinator', 'admin']}>
+        <AppShell userRole="volunteer" />
+      </ProtectedRoute>
+    ),
     children: [
       {
         index: true,
@@ -83,7 +89,11 @@ export const router = createBrowserRouter([
   },
   {
     path: '/coord',
-    element: <AppShell userRole="coordinator" />,
+    element: (
+      <ProtectedRoute allowedRoles={['coordinator', 'admin']}>
+        <AppShell userRole="coordinator" />
+      </ProtectedRoute>
+    ),
     children: [
       {
         index: true,
@@ -91,7 +101,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'volunteers',
-        element: <CoordinatorDashboardPage />,
+        element: <CoordinatorVolunteersPage />,
       },
     ],
   },
