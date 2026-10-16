@@ -26,5 +26,9 @@
   - `VITE_SUPABASE_ANON_KEY`: Supabase anon public key
   - `VITE_DEMO_MODE`: `true` for demo environment, `false` for live pilot.
 
-## 3. Security Headers
-Static headers are supplied in `web/public/_headers` (Cloudflare Pages) or `web/public/_redirects` for SPA routing fallback.
+## 3. Production Deployment Status
+- **Live Production URL**: [https://web-tan-two-lun7rfoko8.vercel.app](https://web-tan-two-lun7rfoko8.vercel.app)
+- **Deployment Target**: Vercel (Production)
+- **Headers & CSP**: Configured via `web/vercel.json` and `web/public/_headers`
+- **PWA Service Worker**: Active and caching app shell offline.
+
