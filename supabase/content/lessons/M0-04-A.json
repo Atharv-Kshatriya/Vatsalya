@@ -1,0 +1,89 @@
+{
+  "id": "M0-04-A",
+  "kind": "skill",
+  "skill_id": "M0-04",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "One More, One Less; Order 1 to 9",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Understand successive numbers and ordering 1 to 9.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Stones and slates",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Show 4 stones. Add one more stone.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Four stones, one more makes five.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Show 6 stones. Take one away.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Six stones, take one away leaves five.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children build staircases of stones: 1, 2, 3, 4, 5.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Look at our stone staircase going up!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Quick quiz: what comes right after 6? Right before 6?",
+          "mr": ""
+        },
+        "say": {
+          "en": "What is one more than 7?",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Ask child: what is one more than 4? What is one less than 8?",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Always demonstrate physically with stone additions.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask for two more and two less.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

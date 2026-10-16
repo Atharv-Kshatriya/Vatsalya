@@ -1,0 +1,56 @@
+{
+  "id": "WARMUP-04",
+  "kind": "warmup",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 10,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Action Rhyme Simon Says",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Simon says touch your knees, Simon says count to 3.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Follow Simon only when Simon says!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Incorporate math and letter shapes into commands.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Simon says shape your body like letter T.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Breathe in deep and focus for core lesson.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Take a deep breath and sit in our learning circle.",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "Keep the pace fast and playful.",
+        "mr": ""
+      }
+    ]
+  }
+}

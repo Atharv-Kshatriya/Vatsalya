@@ -1,0 +1,56 @@
+{
+  "id": "WELCOME-03",
+  "kind": "welcome",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 5,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Good Morning Energy Shake",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Shake hands high, shake hands low, stand tall.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Shake out the sleep and get ready to learn.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Take roll call by passing the talking stone.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Pass the stone and say your favorite word.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 1,
+        "do": {
+          "en": "Remind children: every mistake is proof that we are learning.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Mistakes are welcome here; we learn together!",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "Make sure every child feels seen and welcomed.",
+        "mr": ""
+      }
+    ]
+  }
+}

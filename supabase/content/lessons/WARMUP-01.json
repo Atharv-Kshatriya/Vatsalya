@@ -1,0 +1,56 @@
+{
+  "id": "WARMUP-01",
+  "kind": "warmup",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 10,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Counting Claps & Rhythm Jump",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Volunteer claps a beat pattern (e.g. 2 claps, 1 stomp).",
+          "mr": ""
+        },
+        "say": {
+          "en": "Listen to the pattern and repeat.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children copy the pattern in unison.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Clap-clap-stomp! Together now.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Call out quick numbers 1 to 10; kids show matching fingers.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Show me 7 fingers fast!",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "Keep the pace fast and playful.",
+        "mr": ""
+      }
+    ]
+  }
+}

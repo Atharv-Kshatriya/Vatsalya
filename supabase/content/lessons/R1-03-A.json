@@ -1,0 +1,89 @@
+{
+  "id": "R1-03-A",
+  "kind": "skill",
+  "skill_id": "R1-03",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Read Familiar Words from Signs and Names",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Recognise community words (bus, school, village name).",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slate with drawn signposts",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Show word for School (Shala) on slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Where do you see this word in our village?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Highlight familiar letters in the word.",
+          "mr": ""
+        },
+        "say": {
+          "en": "You already know this first letter!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children copy sign word onto slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Decorate your school sign.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Read road signs in a mock village walk game.",
+          "mr": ""
+        },
+        "say": {
+          "en": "What does this shop sign say?",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child reads 2 out of 3 community words.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Use visual symbol next to the word.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child what other signs they see on the road.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

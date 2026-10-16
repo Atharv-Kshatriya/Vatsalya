@@ -1,0 +1,89 @@
+{
+  "id": "R1-02-A",
+  "kind": "skill",
+  "skill_id": "R1-02",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Read Three-Letter Words",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Blend three letters to read familiar words.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slates, chalk",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Write a 3-letter word (e.g. Kam-al, Ghar-a).",
+          "mr": ""
+        },
+        "say": {
+          "en": "First two letters slide, then the third joins.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Sound-slide demonstration with volunteer finger.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Follow my finger across the three sounds.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children write and read in pairs.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Read aloud to your partner.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Word bingo on slates.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Circle the word that matches the picture.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child reads 3 three-letter words independently.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Break into two parts: blend first two, then add third.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child to write the word without copying.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

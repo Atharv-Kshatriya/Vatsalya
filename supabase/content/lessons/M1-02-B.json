@@ -1,0 +1,89 @@
+{
+  "id": "M1-02-B",
+  "kind": "skill",
+  "skill_id": "M1-02",
+  "variant": "B",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Bundles of Ten Sticks",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Bundle ten sticks with string/grass to represent tens place.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Dry sticks, blades of grass or rubber bands",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Count 10 sticks and tie them into a bundle.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Ten single sticks become one bundle of ten.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children tie their own bundle of 10.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Count carefully: exactly ten in your bundle.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Represent numbers: 1 bundle and 4 loose sticks = 14.",
+          "mr": ""
+        },
+        "say": {
+          "en": "One ten bundle and four loose ones.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Partner challenge: show bundles, partner writes digit on slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Write what you see in tens and ones.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child shows 2 bundles and 5 loose sticks for 25.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Count the bundle sticks together again to verify.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Create 3 bundles for 30.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

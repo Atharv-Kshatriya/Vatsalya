@@ -1,0 +1,56 @@
+{
+  "id": "PRACTICE-02",
+  "kind": "practice",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 10,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Number Partner Stone Exchange",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Each pair takes 20 pebbles.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Split your pebbles into tens and ones.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "One child builds a quantity; partner counts and checks.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Verify your partner count.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Celebrate team work with group cheer.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Give your partner a double high-five.",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "Pair absent children with a buddy for gentle catch-up.",
+        "mr": ""
+      }
+    ]
+  }
+}

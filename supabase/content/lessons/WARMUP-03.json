@@ -1,0 +1,56 @@
+{
+  "id": "WARMUP-03",
+  "kind": "warmup",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 10,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Number Hopscotch Quick Sprint",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Children take turns hopping along ground numbers.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Hop on the odd numbers!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Call numbers out of order; children freeze on call.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Freeze on number 5!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "High energy stretch to finish warmup.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Reach high like a coconut tree!",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "Keep the pace fast and playful.",
+        "mr": ""
+      }
+    ]
+  }
+}

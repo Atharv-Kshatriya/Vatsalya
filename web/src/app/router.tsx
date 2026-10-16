@@ -19,6 +19,8 @@ import { CoordinatorGroupsPage } from '../pages/CoordinatorGroupsPage';
 import { NewChildPage } from '../pages/NewChildPage';
 import { ChildProfilePage } from '../pages/ChildProfilePage';
 import { BaselineCheckPage } from '../pages/BaselineCheckPage';
+import { TeachModePage } from '../pages/TeachModePage';
+import { PlanOverviewPage } from '../pages/PlanOverviewPage';
 
 export const router = createBrowserRouter([
   {
@@ -88,6 +90,14 @@ export const router = createBrowserRouter([
       {
         path: 'children/:id/baseline',
         element: <BaselineCheckPage />,
+      },
+      {
+        path: 'plan/:date',
+        element: <PlanOverviewPage />,
+      },
+      {
+        path: 'teach/:planId',
+        element: <TeachModePage />,
       },
       {
         path: 'sync',

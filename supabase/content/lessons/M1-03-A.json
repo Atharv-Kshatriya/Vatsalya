@@ -1,0 +1,89 @@
+{
+  "id": "M1-03-A",
+  "kind": "skill",
+  "skill_id": "M1-03",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Read and Write Numbers Up to 99",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Master reading and writing any two-digit number.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slates and chalk",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Write 47 on slate: 4 tens and 7 ones.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Four in tens place, seven in ones place.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children write numbers from dictation (e.g. 52, 68).",
+          "mr": ""
+        },
+        "say": {
+          "en": "Listen: fifty-two. Write it on your slate.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Mystery digit: cover ones digit, children guess.",
+          "mr": ""
+        },
+        "say": {
+          "en": "If tens is 6, what number could this be?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Pair slate exchange: write three numbers for partner.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Read your partner numbers aloud.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child writes 73 and reads 84 without error.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Keep reference chart on volunteer slate.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask: what is 10 more than 47?",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

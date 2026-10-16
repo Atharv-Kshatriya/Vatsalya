@@ -1,0 +1,89 @@
+{
+  "id": "R1-01-B",
+  "kind": "skill",
+  "skill_id": "R1-01",
+  "variant": "B",
+  "duration_min": 12,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Step and Slide Word Blending",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Physical stepping to blend two sounds into a word.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Chalk marks on ground",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Draw two boxes on ground with a letter in each.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Step on box one, then box two.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Child hops from box 1 to 2 while vocalizing sounds.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Hop and blend: K...a... Ka!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "All children say the blended word together.",
+          "mr": ""
+        },
+        "say": {
+          "en": "What word did they make?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Pairs take turns setting up new two-letter combinations.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Switch letters for your friend.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child reads 2 blended words accurately.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Hold child hand during the hop.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child to change the second letter and re-read.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

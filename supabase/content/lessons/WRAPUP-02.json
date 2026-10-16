@@ -1,0 +1,56 @@
+{
+  "id": "WRAPUP-02",
+  "kind": "wrapup",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 5,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Exit Ticket Quick Question",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Each child answers one rapid question before packing slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Show me 3 fingers, or read this one letter.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Children collect stones and wipe slates clean.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Leave our teaching spot neat and clean.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 1,
+        "do": {
+          "en": "Closing song and dismissal.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Safe journey home, keep practising!",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "End with positive affirmation and praise for effort.",
+        "mr": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "M1-01-A",
+  "kind": "skill",
+  "skill_id": "M1-01",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Count to 30 and Read Numbers 10 to 30",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Extend counting fluency up to 30 and read two-digit numbers.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slates, chalk",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Count rhythmically together from 10 to 30.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Ten, eleven, twelve... up to thirty.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Write numbers 10 to 20 on slate. Notice the 1 in tens place.",
+          "mr": ""
+        },
+        "say": {
+          "en": "What digit is at the front of eighteen?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children write numbers 21 to 30.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Write the twenties row on your slate.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Number callout: call 24, children circle on slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Find and circle twenty-four!",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Show written cards/slate of 16 and 28; child reads both.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Emphasize the rhythm of teens (11-19).",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Continue counting to 40.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

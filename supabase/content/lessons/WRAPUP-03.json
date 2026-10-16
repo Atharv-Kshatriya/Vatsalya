@@ -1,0 +1,56 @@
+{
+  "id": "WRAPUP-03",
+  "kind": "wrapup",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 5,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "High Five Gratitude Circle",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Turn to partner and say thank you for learning together.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Thank your learning partner.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Volunteer gives high five to each child.",
+          "mr": ""
+        },
+        "say": {
+          "en": "You are brilliant! Keep learning.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 1,
+        "do": {
+          "en": "Final group chant.",
+          "mr": ""
+        },
+        "say": {
+          "en": "VATSALYA: Every child matters!",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "End with positive affirmation and praise for effort.",
+        "mr": ""
+      }
+    ]
+  }
+}

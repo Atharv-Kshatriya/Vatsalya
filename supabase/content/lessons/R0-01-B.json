@@ -1,0 +1,89 @@
+{
+  "id": "R0-01-B",
+  "kind": "skill",
+  "skill_id": "R0-01",
+  "variant": "B",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Echo Sounds in Nature",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Repeat ending animal and environmental sounds to practice phonemic awareness.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Natural objects (leaves, twigs)",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Make animal sounds and have children echo back.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Repeat after me: Chiv-chiv, Cow-cow.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Introduce rhythm beats using dry twigs.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Tap once for each sound you hear.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Call out child names and emphasize first and last syllables.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Whose name has the same ending beat?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Circle rhyme game: pass a twig and say a sound.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Pass the twig and echo the sound!",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Verify child can echo back 3 distinct rhyming sounds.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Keep to 2-sound repetitions.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child to invent a sound rhythm for the class to repeat.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

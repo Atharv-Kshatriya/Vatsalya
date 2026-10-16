@@ -1,0 +1,56 @@
+{
+  "id": "WARMUP-02",
+  "kind": "warmup",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 10,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "I Spy with Initial Sounds",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Volunteer looks around the room/ground.",
+          "mr": ""
+        },
+        "say": {
+          "en": "I spy with my little eye something starting with P...",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children guess objects in the environment.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Is it pebble? Is it pot?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Let a child take the lead as the spy.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Now you choose a secret starting sound.",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "Keep the pace fast and playful.",
+        "mr": ""
+      }
+    ]
+  }
+}

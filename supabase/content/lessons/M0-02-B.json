@@ -1,0 +1,89 @@
+{
+  "id": "M0-02-B",
+  "kind": "skill",
+  "skill_id": "M0-02",
+  "variant": "B",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Number Hopscotch 1 to 9",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Kinesthetic numeral recognition with ground chalk grid.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Chalk grid 1-9 drawn on ground",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Draw 9 numbered squares in path on ground.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Look at the numbers on our path.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Volunteer calls a number; child hops to that square.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Hop directly to number 4!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Child hops from 1 to 9 counting out loud on every hop.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Hop and count: 1, 2, 3...",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Partner game: toss pebble on a number, name it, hop to it.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Toss your pebble and name the square.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child hops to 2 requested numbers accurately.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Allow walking instead of hopping to focus on the numeral.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Have child hop in reverse order 9 to 1.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

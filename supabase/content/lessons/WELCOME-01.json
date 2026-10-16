@@ -1,0 +1,56 @@
+{
+  "id": "WELCOME-01",
+  "kind": "welcome",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 5,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Circle Song & Greeting Ritual",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Gather children in a cheerful circle; sing the VATSALYA greeting song.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Namaste friends! Welcome to our learning circle.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Take attendance with high-fives or handshakes.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Answer with a big smile when you hear your name.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 1,
+        "do": {
+          "en": "Review our 3 community norms: we listen, we try, we help.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Today we listen, we try our best, and we help our friends.",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "Make sure every child feels seen and welcomed.",
+        "mr": ""
+      }
+    ]
+  }
+}

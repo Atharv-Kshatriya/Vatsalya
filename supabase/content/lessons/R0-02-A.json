@@ -1,0 +1,89 @@
+{
+  "id": "R0-02-A",
+  "kind": "skill",
+  "skill_id": "R0-02",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Trace and Find the First 10 Letters",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Recognise and name the first 10 foundational letters.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slates, chalk or sticks in sand",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Write 3 letters clearly on the volunteer slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Look at this shape, this is Ka.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Trace letters in the air using big arm gestures.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Sky-write with your finger pointing high.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children draw the letters on their slate or in smooth sand.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Draw your letter big and clear.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Letter jump: point to a letter and children call its sound.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Jump when you see your letter!",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Point to 3 random letters on slate; child names at least 2.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Focus on only 2 distinct letters with contrasting shapes.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Have child write letters from memory.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

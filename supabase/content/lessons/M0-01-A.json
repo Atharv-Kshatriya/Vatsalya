@@ -1,0 +1,89 @@
+{
+  "id": "M0-01-A",
+  "kind": "skill",
+  "skill_id": "M0-01",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Count Objects Up to 5",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Touch and count small collections up to 5 items.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Pebbles, leaves or sticks",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Place 5 stones in a row. Touch and count aloud.",
+          "mr": ""
+        },
+        "say": {
+          "en": "One, two, three, four, five.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children make their own set of 3, 4, or 5 stones.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Show me 4 stones in a straight line.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Scramble the stones: count again.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Does the number change when we mix them? No!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Show fingers: child matches with stones.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Count 3 stones to match my 3 fingers.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Ask child to count 4 stones placed in front of them.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Move counted stones into a separate box/cup.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask: what happens if we add one more?",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "M1-01-B",
+  "kind": "skill",
+  "skill_id": "M1-01",
+  "variant": "B",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Circle Counting to 30 with Claps",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Auditory and collaborative counting to 30.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Open circle",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Stand in circle. First child says 1, next says 2, around.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Pass the count around our circle.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Special rule: clap on every ten (10, 20, 30).",
+          "mr": ""
+        },
+        "say": {
+          "en": "When you reach ten, say the number and clap!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Speed round: count smoothly from 15 to 30.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Smooth and steady counting.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Volunteer calls starting number, child continues next 3.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Start at 22 and count three forward.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child continues sequence starting from 18 to 23.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Allow volunteer to prompt with the tens word.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child to count backward from 20 to 10.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

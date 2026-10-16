@@ -1,0 +1,100 @@
+{
+  "id": "R1-01-A",
+  "kind": "skill",
+  "skill_id": "R1-01",
+  "variant": "A",
+  "duration_min": 12,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Read Two-Letter Words",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Blend two consonant/vowel sounds together to read short words.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slate and chalk",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Show 3 picture words using two letters.",
+          "mr": ""
+        },
+        "say": {
+          "en": "See the two letters side by side.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Blend sounds aloud: say each letter, slide them together.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Say each letter, then slide them together.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Children trace and read each word on slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Slide your finger under the word as you read.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Pair word hunt around the room or slates.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Find the word Ghar on your friend slate.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Quick check reading 3 words each.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Read these two words for me.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Ask each child to read 3 two-letter words aloud.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Slow down the slide: keep first sound singing until second joins.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Introduce a third word and ask child to make a sentence.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

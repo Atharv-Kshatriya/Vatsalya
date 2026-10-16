@@ -1,0 +1,89 @@
+{
+  "id": "R0-03-A",
+  "kind": "skill",
+  "skill_id": "R0-03",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Recognise the Remaining Letters",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Expand letter recognition across the full foundational alphabet.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slate and chalk",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Introduce 3 new letter shapes alongside familiar ones.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Notice how this letter has a tail.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Model sound and shape connection.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Say the sound while your chalk moves down.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children practice on slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Write three copies on your slate.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Quick flash check in pairs.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Show your partner your best letter.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child identifies 4 out of 5 letters shown.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Group letters with similar visual motifs.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child to write letters without visual prompt.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

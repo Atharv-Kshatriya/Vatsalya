@@ -1,0 +1,89 @@
+{
+  "id": "M0-03-A",
+  "kind": "skill",
+  "skill_id": "M0-03",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Compare: More, Less, Same",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Compare two piles of objects using mathematical language.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Pebbles or seeds",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Make two unequal piles of stones (e.g. 6 and 2).",
+          "mr": ""
+        },
+        "say": {
+          "en": "Which pile has more stones?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Pair stones one-to-one to verify difference.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Line them up side by side to see which has extras.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Make two equal piles (4 and 4).",
+          "mr": ""
+        },
+        "say": {
+          "en": "These have the same number of stones.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children challenge partner: make a pile with less.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Make a pile that has less than mine.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Show piles of 5 and 3; child identifies which has more.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Use visibly large differences (7 vs 2).",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask: how many more stones does the bigger pile have?",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

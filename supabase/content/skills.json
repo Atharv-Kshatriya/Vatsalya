@@ -1,0 +1,18 @@
+[
+  { "id": "R0-01", "subject": "reading", "level": 0, "position": 1, "name_en": "Listen to sounds and rhymes", "name_mr": null, "name_hi": null },
+  { "id": "R0-02", "subject": "reading", "level": 0, "position": 2, "name_en": "Recognise the first 10 letters", "name_mr": null, "name_hi": null },
+  { "id": "R0-03", "subject": "reading", "level": 0, "position": 3, "name_en": "Recognise the remaining letters", "name_mr": null, "name_hi": null },
+  { "id": "R0-04", "subject": "reading", "level": 0, "position": 4, "name_en": "Match letters to first sounds of picture words", "name_mr": null, "name_hi": null },
+  { "id": "R1-01", "subject": "reading", "level": 1, "position": 1, "name_en": "Read two-letter words", "name_mr": null, "name_hi": null },
+  { "id": "R1-02", "subject": "reading", "level": 1, "position": 2, "name_en": "Read three-letter words", "name_mr": null, "name_hi": null },
+  { "id": "R1-03", "subject": "reading", "level": 1, "position": 3, "name_en": "Read familiar words from signs and names", "name_mr": null, "name_hi": null },
+  { "id": "R1-04", "subject": "reading", "level": 1, "position": 4, "name_en": "Write own name and five words", "name_mr": null, "name_hi": null },
+  { "id": "M0-01", "subject": "maths", "level": 0, "position": 1, "name_en": "Count objects up to 5", "name_mr": null, "name_hi": null },
+  { "id": "M0-02", "subject": "maths", "level": 0, "position": 2, "name_en": "Count to 9 and recognise numerals 1 to 9", "name_mr": null, "name_hi": null },
+  { "id": "M0-03", "subject": "maths", "level": 0, "position": 3, "name_en": "Compare: more, less, same", "name_mr": null, "name_hi": null },
+  { "id": "M0-04", "subject": "maths", "level": 0, "position": 4, "name_en": "One more, one less; order 1 to 9", "name_mr": null, "name_hi": null },
+  { "id": "M1-01", "subject": "maths", "level": 1, "position": 1, "name_en": "Count to 30 and read numbers 10 to 30", "name_mr": null, "name_hi": null },
+  { "id": "M1-02", "subject": "maths", "level": 1, "position": 2, "name_en": "Tens and ones", "name_mr": null, "name_hi": null },
+  { "id": "M1-03", "subject": "maths", "level": 1, "position": 3, "name_en": "Read and write numbers up to 99", "name_mr": null, "name_hi": null },
+  { "id": "M1-04", "subject": "maths", "level": 1, "position": 4, "name_en": "Compare and order two-digit numbers", "name_mr": null, "name_hi": null }
+]

@@ -1,0 +1,56 @@
+{
+  "id": "PRACTICE-01",
+  "kind": "practice",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 10,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Pair Buddy Reading & Catch-up",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Pair stronger reader with a peer who was absent or needs support.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Read your 3 words to your buddy.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Buddies alternate reading and pointing.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Listen patiently while your friend reads.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Volunteer walks around offering encouragement and stars on slates.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Wonderful effort together!",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "Pair absent children with a buddy for gentle catch-up.",
+        "mr": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "R0-04-A",
+  "kind": "skill",
+  "skill_id": "R0-04",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Match Letters to First Sounds of Picture Words",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Connect starting sounds of everyday objects to written letters.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slate with simple drawings (sun, tree, pot)",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Draw a simple pot (Matka) and say the starting sound.",
+          "mr": ""
+        },
+        "say": {
+          "en": "What is the very first sound in Matka?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children point to the matching letter on their slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Find the letter M for Matka.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Look around room: point to objects and name first letter.",
+          "mr": ""
+        },
+        "say": {
+          "en": "What letter does door start with?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Partner challenge: draw an object, partner writes first letter.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Draw a fruit and trade slates.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Given 3 drawn objects, child writes or points to correct first letter.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Elongate the first phoneme: Mmm-atka.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask for other words starting with the same sound.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

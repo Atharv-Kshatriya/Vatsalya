@@ -1,0 +1,89 @@
+{
+  "id": "M0-01-B",
+  "kind": "skill",
+  "skill_id": "M0-01",
+  "variant": "B",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Clap and Jump Counting to 5",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Physical kinesthetic counting up to 5.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Open space",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Clap 1, 2, 3, 4, 5 with energetic rhythm.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Count each clap loud and clear.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children take 5 giant steps forward while counting.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Step and count together.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Volunteer claps a secret number (1 to 5); child calls count.",
+          "mr": ""
+        },
+        "say": {
+          "en": "How many claps did you hear?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "In pairs: one claps, the other counts.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Take turns being the clapper and the counter.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child correctly counts 4 claps.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Clap slowly with distinct pauses.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child to jump backward while counting down 5 to 1.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "R0-01-A",
+  "kind": "skill",
+  "skill_id": "R0-01",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Clap the Rhymes and Sounds",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Today we will listen carefully to rhyming sounds and clapping rhythm.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "None required (clapping and singing voices)",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Sing a familiar local nursery rhyme with hand claps.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Listen to how the ending words sound alike.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Say two words like cat/bat or jal/fal. Ask kids to clap if they rhyme.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Do these sound like twins?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Call out three words where one does not rhyme. Children spot the odd one out.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Which word does not belong in the family?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Have children pair up and create their own silly rhyming pair.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Find a rhyming friend for your word!",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Give each child two words and ask if they rhyme.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Use exaggerated hand claps on the rhyming syllable.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child to supply a third rhyming word.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Sing with enthusiasm to encourage hesitant children.",
+        "mr": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "WELCOME-02",
+  "kind": "welcome",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 5,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Clap and Rhyme Roll Call",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Begin with three rhythmic group claps.",
+          "mr": ""
+        },
+        "say": {
+          "en": "One, two, three, eyes on me!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Call out each child name with a rhyming word.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Namaste! Ready to learn today?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 1,
+        "do": {
+          "en": "State today goal in one joyful sentence.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Today we will make our brains stronger with new skills!",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "Make sure every child feels seen and welcomed.",
+        "mr": ""
+      }
+    ]
+  }
+}

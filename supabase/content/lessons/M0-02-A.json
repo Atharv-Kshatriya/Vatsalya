@@ -1,0 +1,89 @@
+{
+  "id": "M0-02-A",
+  "kind": "skill",
+  "skill_id": "M0-02",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Count to 9 and Recognise Numerals 1 to 9",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Connect spoken counts 1-9 to written digits on slate.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slates, chalk, stones",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Write digits 1 to 9 on slate; say names aloud.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Here are our numbers from 1 to 9.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Place matching count of stones beside each written digit.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Put 3 stones next to number 3.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children draw circles on their slate to match numbers called.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Draw 6 circles beside number 6.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Number dash: volunteer says a number, children point on slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Point to number 7!",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Show digit 8; ask child to name it and count 8 stones.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Keep to 1 through 5 before adding 6 through 9.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child to write numerals in order from 1 to 9.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

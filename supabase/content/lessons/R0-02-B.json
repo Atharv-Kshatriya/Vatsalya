@@ -1,0 +1,89 @@
+{
+  "id": "R0-02-B",
+  "kind": "skill",
+  "skill_id": "R0-02",
+  "variant": "B",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Letter Hunt with Pebbles",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Identify letters by matching stone outlines on the ground.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slates, small pebbles",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Draw 3 big letters on ground with chalk.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Who can find the round letter?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children outline the drawn letters with pebbles.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Place stones along the line.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Volunteer calls a letter sound; child steps onto that letter.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Step onto Ma!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Pairs test each other with slate drawings.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Test your partner on two letters.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Ask child to step on 2 named letters correctly.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Hold the child hand while tracing the pebble path.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child to name words beginning with each letter.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

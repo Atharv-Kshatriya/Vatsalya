@@ -1,0 +1,56 @@
+{
+  "id": "WRAPUP-01",
+  "kind": "wrapup",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 5,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "One Thing I Learned Today",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Sit in circle: each child shares one word or number they learned.",
+          "mr": ""
+        },
+        "say": {
+          "en": "What is one new thing you learned today?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Volunteer delivers quick praise for effort and teamwork.",
+          "mr": ""
+        },
+        "say": {
+          "en": "You all tried hard and helped each other.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 1,
+        "do": {
+          "en": "Preview tomorrow exciting activity and farewell cheer.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Tomorrow we will count up to 50! See you tomorrow.",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "End with positive affirmation and praise for effort.",
+        "mr": ""
+      }
+    ]
+  }
+}

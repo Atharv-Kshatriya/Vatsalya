@@ -1,0 +1,89 @@
+{
+  "id": "R1-04-A",
+  "kind": "skill",
+  "skill_id": "R1-04",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Write Own Name and Five Words",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Write own first name and five mastered vocabulary words.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slate and chalk",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Volunteer writes child first name on their slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "This is your special name in letters.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Child traces over the name with chalk.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Follow the lines of your name.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Write name independently below the model.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Now write your name all by yourself.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Add two small words next to the name.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Write your favorite word beside your name.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child writes own first name clearly.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Guide child hand for the first letter.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Have child write a classmate name.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

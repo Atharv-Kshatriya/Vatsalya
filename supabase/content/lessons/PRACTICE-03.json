@@ -1,0 +1,56 @@
+{
+  "id": "PRACTICE-03",
+  "kind": "practice",
+  "skill_id": null,
+  "variant": "A",
+  "duration_min": 10,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Draw and Tell Story Practice",
+      "mr": ""
+    },
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Children draw one object from today lesson on slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Draw what you learned today.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Tell your partner the story of your drawing.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Explain your picture in your own home language.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Hold up slates for a whole-group showcase.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Look at all our brilliant slates!",
+          "mr": ""
+        }
+      }
+    ],
+    "tips": [
+      {
+        "en": "Pair absent children with a buddy for gentle catch-up.",
+        "mr": ""
+      }
+    ]
+  }
+}

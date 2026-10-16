@@ -1,0 +1,89 @@
+{
+  "id": "R0-03-B",
+  "kind": "skill",
+  "skill_id": "R0-03",
+  "variant": "B",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Body Alphabet Shapes",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Make letter shapes with arms and bodies to solidify letter memory.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Open ground",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Show letter shape; volunteer poses arms to match.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Can your arms bend like this letter?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children create body letters in pairs.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Work together to build the letter.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Class guessing game: guess what letter the pair made.",
+          "mr": ""
+        },
+        "say": {
+          "en": "What letter are they showing?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Finger write on partner back gently; partner guesses.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Feel the stroke and guess the letter.",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child names letter formed by volunteer.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Stick to straight-line letters first.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Have child teach a letter pose to a peer.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "M1-04-A",
+  "kind": "skill",
+  "skill_id": "M1-04",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "slate",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Compare and Order Two-Digit Numbers",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Determine which two-digit number is larger by comparing tens digit first.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Slates, chalk",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Write 34 and 52 side by side.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Look at the tens place first: 5 tens beats 3 tens.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "What if tens are equal? (45 vs 48).",
+          "mr": ""
+        },
+        "say": {
+          "en": "Tens are tied, so we check the ones digit.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children order three numbers from smallest to largest.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Order 18, 54, 32 from smallest to biggest.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Greater than game: point mouth to larger number.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Draw the hungry crocodile mouth opening to the bigger number!",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child compares 61 and 59, correctly picking 61.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Use bundles/stones to visualize.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask child to order 5 numbers in ascending order.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

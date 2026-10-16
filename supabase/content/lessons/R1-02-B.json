@@ -1,0 +1,89 @@
+{
+  "id": "R1-02-B",
+  "kind": "skill",
+  "skill_id": "R1-02",
+  "variant": "B",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Three Clap Word Building",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Hear and read three sounds in sequence.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Open circle",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Clap three times for a 3-letter word.",
+          "mr": ""
+        },
+        "say": {
+          "en": "One clap for each sound: K-A-M.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Three children stand holding letter cards or air letters.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Together you are a word!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Group sounds it out left to right.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Read the trio together.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Swap positions and see if new words form.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Can we rearrange to make a new sound?",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child sounds out 2 three-letter words.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Keep middle vowel constant.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Ask for a sentence using the word.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}

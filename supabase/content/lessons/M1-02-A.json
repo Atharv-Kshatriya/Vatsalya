@@ -1,0 +1,100 @@
+{
+  "id": "M1-02-A",
+  "kind": "skill",
+  "skill_id": "M1-02",
+  "variant": "A",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Make Tens with Stones",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Today we will group things in tens and read numbers up to 30.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "30 small stones or seeds per group (or dots drawn on a slate)",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Show 10 stones and count them together out loud.",
+          "mr": ""
+        },
+        "say": {
+          "en": "This is one group of ten.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children make their own piles of 10 from a heap. Walk around.",
+          "mr": ""
+        },
+        "say": {
+          "en": "How many piles do you have?",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Show 2 piles and 3 loose stones. Write 23 on the slate.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Two tens and three ones. That is twenty-three.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 3,
+        "do": {
+          "en": "In pairs, one child makes a number up to 30, the other reads it. Swap.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Make a number for your friend to read.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 2,
+        "do": {
+          "en": "Clap game: say a number, children show the tens and ones with stones.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Show me seventeen!",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Ask each child to show 17 with stones. Mark Got it, Practising or Needs help.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Stay with 10 to 20 and use fewer stones.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Go up to 50 and let the child write each number on the slate.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "If children are shy, start with a counting song.",
+        "mr": ""
+      }
+    ]
+  }
+}

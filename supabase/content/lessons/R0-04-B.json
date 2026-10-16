@@ -1,0 +1,89 @@
+{
+  "id": "R0-04-B",
+  "kind": "skill",
+  "skill_id": "R0-04",
+  "variant": "B",
+  "duration_min": 15,
+  "materials_level": "none",
+  "status": "draft",
+  "content": {
+    "title": {
+      "en": "Object Basket Sound Match",
+      "mr": ""
+    },
+    "goal": {
+      "en": "Physical object sound association with drawn letters.",
+      "mr": ""
+    },
+    "materials": [
+      {
+        "en": "Pebble, leaf, stick, bottle cap",
+        "mr": ""
+      }
+    ],
+    "steps": [
+      {
+        "minutes": 3,
+        "do": {
+          "en": "Place 4 natural items in center circle.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Name each object out loud.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Draw 4 corresponding letters on ground.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Match each object to its letter house.",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Children run and place the item by its starting letter.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Place the leaf near L!",
+          "mr": ""
+        }
+      },
+      {
+        "minutes": 4,
+        "do": {
+          "en": "Review together and sound out each match.",
+          "mr": ""
+        },
+        "say": {
+          "en": "Does leaf start with La? Yes!",
+          "mr": ""
+        }
+      }
+    ],
+    "check": {
+      "en": "Child matches 2 objects to correct initial sound letter.",
+      "mr": ""
+    },
+    "if_struggling": {
+      "en": "Limit to 2 contrasting objects.",
+      "mr": ""
+    },
+    "if_ahead": {
+      "en": "Include objects with less common initial sounds.",
+      "mr": ""
+    },
+    "tips": [
+      {
+        "en": "Praise effort and participation.",
+        "mr": ""
+      }
+    ]
+  }
+}
