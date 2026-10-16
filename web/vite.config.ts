@@ -44,6 +44,18 @@ export default defineConfig({
       }
     })
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-supabase': ['@supabase/supabase-js'],
+          'vendor-dexie': ['dexie'],
+          'vendor-i18n': ['i18next', 'react-i18next'],
+        }
+      }
+    }
+  },
   server: {
     port: 5173
   }

@@ -21,6 +21,7 @@ import { ChildProfilePage } from '../pages/ChildProfilePage';
 import { BaselineCheckPage } from '../pages/BaselineCheckPage';
 import { TeachModePage } from '../pages/TeachModePage';
 import { PlanOverviewPage } from '../pages/PlanOverviewPage';
+import { QuickLogPage } from '../pages/QuickLogPage';
 
 export const router = createBrowserRouter([
   {
@@ -98,6 +99,10 @@ export const router = createBrowserRouter([
       {
         path: 'teach/:planId',
         element: <TeachModePage />,
+      },
+      {
+        path: 'log/:sessionId',
+        element: <QuickLogPage />,
       },
       {
         path: 'sync',
