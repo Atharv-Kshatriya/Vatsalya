@@ -15,6 +15,10 @@ import { UrgentConcernPage } from '../pages/UrgentConcernPage';
 import { ProtectedRoute } from '../features/auth/ProtectedRoute';
 import { CoordinatorDashboardPage } from '../pages/CoordinatorDashboardPage';
 import { CoordinatorVolunteersPage } from '../pages/CoordinatorVolunteersPage';
+import { CoordinatorGroupsPage } from '../pages/CoordinatorGroupsPage';
+import { NewChildPage } from '../pages/NewChildPage';
+import { ChildProfilePage } from '../pages/ChildProfilePage';
+import { BaselineCheckPage } from '../pages/BaselineCheckPage';
 
 export const router = createBrowserRouter([
   {
@@ -74,6 +78,18 @@ export const router = createBrowserRouter([
         element: <ChildrenListPage />,
       },
       {
+        path: 'children/new',
+        element: <NewChildPage />,
+      },
+      {
+        path: 'children/:id',
+        element: <ChildProfilePage />,
+      },
+      {
+        path: 'children/:id/baseline',
+        element: <BaselineCheckPage />,
+      },
+      {
         path: 'sync',
         element: <SyncPage />,
       },
@@ -102,6 +118,10 @@ export const router = createBrowserRouter([
       {
         path: 'volunteers',
         element: <CoordinatorVolunteersPage />,
+      },
+      {
+        path: 'groups',
+        element: <CoordinatorGroupsPage />,
       },
     ],
   },
