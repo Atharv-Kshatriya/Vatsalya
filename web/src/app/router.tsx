@@ -23,6 +23,7 @@ import { TeachModePage } from '../pages/TeachModePage';
 import { PlanOverviewPage } from '../pages/PlanOverviewPage';
 import { QuickLogPage } from '../pages/QuickLogPage';
 import { SafeguardingConsolePage } from '../pages/SafeguardingConsolePage';
+import { PassportPrintPage } from '../pages/PassportPrintPage';
 
 export const router = createBrowserRouter([
   {
@@ -64,6 +65,14 @@ export const router = createBrowserRouter([
   {
     path: '/pending',
     element: <PendingPage />,
+  },
+  {
+    path: '/print/passport/:childId',
+    element: (
+      <ProtectedRoute allowedRoles={['volunteer', 'coordinator', 'admin']}>
+        <PassportPrintPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: '/app',
