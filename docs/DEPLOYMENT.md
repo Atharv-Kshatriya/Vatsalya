@@ -33,3 +33,15 @@
 - **Headers & CSP**: Configured via `web/vercel.json` and `web/public/_headers`
 - **PWA Service Worker**: Active and caching app shell offline.
 
+## 4. Operational Extension Routes
+- **Digital Migration Record Handoff**: `/app/transfer/receive`
+- **District & Taluka Analytics Hub**: `/coord/analytics` & `/analytics`
+- **Public Volunteer Credential Verification**: `/verify/cert/:certCode`
+- **Partner & Community Referral Portal**: `/partners`
+- **Trilingual Support**: English (`en`), Marathi (`mr`), Hindi (`hi`)
+
+## 5. 1-Click Instant Demo Access
+- **Volunteer**: `savitri.gaikwad@vatsalya.demo` (or 1-click button on login screen)
+- **Coordinator**: `deepa.kulkarni@vatsalya.demo` (or 1-click button on login screen)
+- **Direct App Link**: [https://vatsalya-lite.vercel.app/login](https://vatsalya-lite.vercel.app/login)
+
