@@ -30,6 +30,9 @@ import { PassportPrintPage } from '../pages/PassportPrintPage';
 import { ReceiveMigrantChildPage } from '../pages/ReceiveMigrantChildPage';
 import { DistrictAnalyticsPage } from '../pages/DistrictAnalyticsPage';
 import { VerifyCertificatePage } from '../pages/VerifyCertificatePage';
+import { AboutPage } from '../pages/AboutPage';
+import { FeaturesPage } from '../pages/FeaturesPage';
+import { ResourcesPage } from '../pages/ResourcesPage';
 
 export const router = createBrowserRouter([
   {
@@ -50,7 +53,11 @@ export const router = createBrowserRouter([
   },
   {
     path: '/about',
-    element: <PartnersPage />,
+    element: <AboutPage />,
+  },
+  {
+    path: '/features',
+    element: <FeaturesPage />,
   },
   {
     path: '/volunteers',
@@ -70,7 +77,7 @@ export const router = createBrowserRouter([
   },
   {
     path: '/resources',
-    element: <PartnersPage />,
+    element: <ResourcesPage />,
   },
   {
     path: '/login',

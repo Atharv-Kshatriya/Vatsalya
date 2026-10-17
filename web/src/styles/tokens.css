@@ -5,6 +5,7 @@
   --color-primary-deep: #064E49;
   --color-accent: #F59E0B;          /* saffron: shapes, icons, underlines ONLY */
   --color-accent-text: #B45309;     /* use for any amber text or small accent */
+  --color-accent-headline: #D97706; /* hero headline line 2 (>= 3:1 on #FFF9EF) */
   --color-success: #18794E;
 
   /* Surfaces and text */
@@ -29,6 +30,7 @@
   --role-coordinator-bg: #E8F3FA; --role-coordinator-fg: #1D6FA5;
   --role-partner-bg: #EEEAFB;     --role-partner-fg: #5B4BB7;
   --role-district-bg: #FFF0DC;    --role-district-fg: #9A5500;
+  --role-system-bg: #F3F4F6;      --role-system-fg: #4B5563;
 
   /* Shape and depth */
   --radius-card: 20px;

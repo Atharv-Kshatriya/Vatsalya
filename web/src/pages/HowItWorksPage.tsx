@@ -15,7 +15,7 @@ export const HowItWorksPage: React.FC = () => {
         <div className="text-center space-y-3 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint text-primary text-xs font-bold uppercase tracking-wider">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>The VATSALYA Core Loop</span>
+            <span>The VATSALYA Field Model</span>
           </div>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-primary-deep tracking-tight">
             How VATSALYA Works in the Field

@@ -4,12 +4,17 @@ import sharp from 'sharp';
 
 const ASSETS_SRC = path.resolve('assets-src');
 const OUTPUT_DIR = path.resolve('web/public/images');
+const HERO_DIR = path.resolve('web/public/images/hero');
+const FOOTER_DIR = path.resolve('web/public/images/footer');
 const ICONS_DIR = path.resolve('web/public/icons');
 const PUBLIC_DIR = path.resolve('web/public');
+const WATERMARK_CHECK_DIR = path.resolve('docs/screenshots/watermark-check');
 
-// Ensure output directories exist
-fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+// Ensure directories exist
+fs.mkdirSync(HERO_DIR, { recursive: true });
+fs.mkdirSync(FOOTER_DIR, { recursive: true });
 fs.mkdirSync(ICONS_DIR, { recursive: true });
+fs.mkdirSync(WATERMARK_CHECK_DIR, { recursive: true });
 
 interface ProcessResult {
   file: string;
@@ -26,9 +31,9 @@ async function logOutput(filePath: string, targetKB?: number) {
   const stats = fs.statSync(filePath);
   const meta = await sharp(filePath).metadata();
   const sizeKB = Number((stats.size / 1024).toFixed(1));
-  const targetMet = targetKB ? (sizeKB <= targetKB ? `✓ < ${targetKB}KB` : `✗ > ${targetKB}KB`) : 'N/A';
+  const targetMet = targetKB ? (sizeKB <= targetKB ? `✓ <= ${targetKB}KB` : `✗ > ${targetKB}KB`) : 'N/A';
   results.push({
-    file: path.relative(process.cwd(), filePath),
+    file: path.relative(process.cwd(), filePath).replace(/\\/g, '/'),
     width: meta.width || 0,
     height: meta.height || 0,
     sizeKB,
@@ -37,151 +42,253 @@ async function logOutput(filePath: string, targetKB?: number) {
   });
 }
 
-async function processHeroChildren() {
-  console.log('\n--- Processing Homepageimg.png -> hero-children ---');
-  const srcPath = path.join(ASSETS_SRC, 'Homepageimg.png');
-  const meta = await sharp(srcPath).metadata();
-  if (!meta.width || !meta.height) throw new Error('Could not read Homepageimg.png');
+// Save zoomed corner of bottom-right 15% to verify absence of watermarks
+async function saveCornerCheck(imagePath: string, label: string) {
+  const meta = await sharp(imagePath).metadata();
+  if (!meta.width || !meta.height) return;
+  const cornerW = Math.max(10, Math.floor(meta.width * 0.15));
+  const cornerH = Math.max(10, Math.floor(meta.height * 0.15));
+  const left = meta.width - cornerW;
+  const top = meta.height - cornerH;
 
-  // Crop bottom 5% and right 2% to remove sparkle watermark
-  const cropW = Math.floor(meta.width * 0.98); // 655
-  const cropH = Math.floor(meta.height * 0.95); // 354
-  console.log(`Original: ${meta.width}x${meta.height}. Cropping to: ${cropW}x${cropH} (removing bottom 5%, right 2%)`);
-
-  const cleanHero = sharp(srcPath).extract({ left: 0, top: 0, width: cropW, height: cropH });
-
-  // 1200 WebP with target < 150 KB
-  let quality1200 = 80;
-  let out1200Path = path.join(OUTPUT_DIR, 'hero-children-1200.webp');
-  while (quality1200 >= 70) {
-    await cleanHero
-      .clone()
-      .resize({ width: 1200, withoutEnlargement: false, fit: 'inside' })
-      .webp({ quality: quality1200, alphaQuality: 90 })
-      .toFile(out1200Path);
-
-    const size = fs.statSync(out1200Path).size / 1024;
-    if (size <= 150 || quality1200 <= 70) break;
-    quality1200 -= 2;
-  }
-  await logOutput(out1200Path, 150);
-
-  // 600 WebP
-  const out600Path = path.join(OUTPUT_DIR, 'hero-children-600.webp');
-  await cleanHero
-    .clone()
-    .resize({ width: 600, fit: 'inside' })
-    .webp({ quality: 80, alphaQuality: 90 })
-    .toFile(out600Path);
-  await logOutput(out600Path, 80);
-
-  // 1200 AVIF if supported
-  const out1200AvifPath = path.join(OUTPUT_DIR, 'hero-children-1200.avif');
-  try {
-    await cleanHero
-      .clone()
-      .resize({ width: 1200, withoutEnlargement: false, fit: 'inside' })
-      .avif({ quality: 75 })
-      .toFile(out1200AvifPath);
-    await logOutput(out1200AvifPath, 150);
-  } catch (err: any) {
-    console.warn('AVIF generation skipped:', err.message);
-  }
+  const cornerFile = path.join(WATERMARK_CHECK_DIR, `${label}-corner.png`);
+  await sharp(imagePath)
+    .extract({ left, top, width: cornerW, height: cornerH })
+    .resize({ width: 300, fit: 'inside', kernel: 'nearest' })
+    .png()
+    .toFile(cornerFile);
 }
 
-async function processFooterVillage() {
+async function processHero() {
+  console.log('\n--- Processing hero-main.png -> hero-wide and hero-mobile ---');
+  const srcPath = path.join(ASSETS_SRC, 'hero-main.png');
+  const meta = await sharp(srcPath).metadata();
+  if (!meta.width || !meta.height) throw new Error('Could not read hero-main.png');
+
+  // CROP A "wide": remove bottom 12% (keep y 0 to 1295), width 2854, height 1295 (ratio 2.204)
+  const cropAW = 2854;
+  const cropAH = 1295;
+  const cropABuf = await sharp(srcPath).extract({ left: 0, top: 0, width: cropAW, height: cropAH }).png().toBuffer();
+
+  // Wide sizes and budgets: 960w <= 70 KB, 1440w <= 120 KB, 1920w <= 180 KB, 2560w <= 280 KB
+  const wideSizes: { w: number; budgetAvif: number }[] = [
+    { w: 960, budgetAvif: 70 },
+    { w: 1440, budgetAvif: 120 },
+    { w: 1920, budgetAvif: 180 },
+    { w: 2560, budgetAvif: 280 },
+  ];
+
+  for (const { w, budgetAvif } of wideSizes) {
+    const h = Math.round((w * cropAH) / cropAW);
+
+    // AVIF
+    let qAvif = 50;
+    const avifPath = path.join(HERO_DIR, `hero-wide-${w}.avif`);
+    while (qAvif >= 30) {
+      await sharp(cropABuf)
+        .resize(w, h)
+        .avif({ quality: qAvif, effort: 5 })
+        .toFile(avifPath);
+      const sizeKB = fs.statSync(avifPath).size / 1024;
+      if (sizeKB <= budgetAvif || qAvif <= 30) break;
+      qAvif -= 4;
+    }
+    await logOutput(avifPath, budgetAvif);
+
+    // WebP budget: <= 1.4x AVIF budget
+    const budgetWebp = Math.round(budgetAvif * 1.4);
+    let qWebp = 72;
+    const webpPath = path.join(HERO_DIR, `hero-wide-${w}.webp`);
+    while (qWebp >= 50) {
+      await sharp(cropABuf)
+        .resize(w, h)
+        .webp({ quality: qWebp, effort: 5 })
+        .toFile(webpPath);
+      const sizeKB = fs.statSync(webpPath).size / 1024;
+      if (sizeKB <= budgetWebp || qWebp <= 50) break;
+      qWebp -= 4;
+    }
+    await logOutput(webpPath, budgetWebp);
+  }
+
+  // Progressive JPEG: hero-wide-1440.jpg (quality 78)
+  const jpg1440Path = path.join(HERO_DIR, 'hero-wide-1440.jpg');
+  const h1440 = Math.round((1440 * cropAH) / cropAW);
+  await sharp(cropABuf)
+    .resize(1440, h1440)
+    .jpeg({ quality: 78, progressive: true })
+    .toFile(jpg1440Path);
+  await logOutput(jpg1440Path, 200);
+
+  // CROP B "mobile" (under 768px): 3:2 crop 1942 x 1295 starting at x 456
+  const cropBW = 1942;
+  const cropBH = 1295;
+  const cropBBuf = await sharp(srcPath).extract({ left: 456, top: 0, width: cropBW, height: cropBH }).png().toBuffer();
+
+  // Mobile sizes and budgets: 480w <= 35 KB, 800w <= 60 KB, 1200w <= 100 KB
+  const mobileSizes: { w: number; budgetAvif: number }[] = [
+    { w: 480, budgetAvif: 35 },
+    { w: 800, budgetAvif: 60 },
+    { w: 1200, budgetAvif: 100 },
+  ];
+
+  for (const { w, budgetAvif } of mobileSizes) {
+    const h = Math.round((w * cropBH) / cropBW);
+
+    // AVIF
+    let qAvif = 50;
+    const avifPath = path.join(HERO_DIR, `hero-mobile-${w}.avif`);
+    while (qAvif >= 30) {
+      await sharp(cropBBuf)
+        .resize(w, h)
+        .avif({ quality: qAvif, effort: 5 })
+        .toFile(avifPath);
+      const sizeKB = fs.statSync(avifPath).size / 1024;
+      if (sizeKB <= budgetAvif || qAvif <= 30) break;
+      qAvif -= 4;
+    }
+    await logOutput(avifPath, budgetAvif);
+
+    // WebP
+    const budgetWebp = Math.round(budgetAvif * 1.4);
+    let qWebp = 72;
+    const webpPath = path.join(HERO_DIR, `hero-mobile-${w}.webp`);
+    while (qWebp >= 50) {
+      await sharp(cropBBuf)
+        .resize(w, h)
+        .webp({ quality: qWebp, effort: 5 })
+        .toFile(webpPath);
+      const sizeKB = fs.statSync(webpPath).size / 1024;
+      if (sizeKB <= budgetWebp || qWebp <= 50) break;
+      qWebp -= 4;
+    }
+    await logOutput(webpPath, budgetWebp);
+  }
+
+  // hero-lqip: 24px-wide blurred base64 for figure background
+  const lqipBuffer = await sharp(cropABuf)
+    .resize(24, Math.round((24 * cropAH) / cropAW))
+    .blur(1.5)
+    .jpeg({ quality: 40 })
+    .toBuffer();
+  const heroLqipBase64 = `data:image/jpeg;base64,${lqipBuffer.toString('base64')}`;
+
+  // Write hero-lqip.ts so frontend can use it directly
+  const lqipTsPath = path.resolve('web/src/assets/hero-lqip.ts');
+  fs.mkdirSync(path.dirname(lqipTsPath), { recursive: true });
+  fs.writeFileSync(
+    lqipTsPath,
+    `// Generated by scripts/process-images.ts\nexport const HERO_LQIP = '${heroLqipBase64}';\n`
+  );
+  console.log(`Saved hero LQIP (${heroLqipBase64.length} chars) to web/src/assets/hero-lqip.ts`);
+
+  // og-image.jpg 1200x630 (centre crop of A)
+  // Ratio 1200/630 = 1.90476. Crop width in 1295 height: 1295 * (1200/630) = 2466.67
+  const ogCropW = Math.round((cropAH * 1200) / 630); // 2467
+  const ogLeft = Math.round((cropAW - ogCropW) / 2); // 194
+  const ogPath1 = path.join(HERO_DIR, 'og-image.jpg');
+  const ogPath2 = path.join(PUBLIC_DIR, 'og-image.jpg');
+
+  const ogBuf = await sharp(srcPath)
+    .extract({ left: ogLeft, top: 0, width: ogCropW, height: cropAH })
+    .resize(1200, 630)
+    .jpeg({ quality: 80, progressive: true })
+    .toBuffer();
+
+  fs.writeFileSync(ogPath1, ogBuf);
+  fs.writeFileSync(ogPath2, ogBuf);
+  await logOutput(ogPath1, 150);
+  await logOutput(ogPath2, 150);
+
+  // Scan bottom-right 15% of outputs for watermark check
+  await saveCornerCheck(path.join(HERO_DIR, 'hero-wide-1440.webp'), 'hero-wide-1440');
+  await saveCornerCheck(path.join(HERO_DIR, 'hero-mobile-800.webp'), 'hero-mobile-800');
+}
+
+
+async function processFooterBand() {
   console.log('\n--- Processing footer_img.png -> footer-village ---');
   const srcPath = path.join(ASSETS_SRC, 'footer_img.png');
   const meta = await sharp(srcPath).metadata();
   if (!meta.width || !meta.height) throw new Error('Could not read footer_img.png');
 
-  // Crop bottom 4% and right 1.5% to remove watermark
+  // Crop away bottom-right sparkle (bottom 4%, right 1.5%)
   const cropW = Math.floor(meta.width * 0.985); // 5226
   const cropH = Math.floor(meta.height * 0.96); // 737
-  console.log(`Original: ${meta.width}x${meta.height}. Cropping to: ${cropW}x${cropH} (removing bottom 4%, right 1.5%)`);
+  console.log(`Original: ${meta.width}x${meta.height}. Cropping to: ${cropW}x${cropH} (aspect ${(cropW / cropH).toFixed(2)}:1)`);
 
   const cleanFooter = sharp(srcPath).extract({ left: 0, top: 0, width: cropW, height: cropH });
 
-  // 2400 WebP with target < 250 KB
-  let quality2400 = 78;
-  const out2400Path = path.join(OUTPUT_DIR, 'footer-village-2400.webp');
-  while (quality2400 >= 65) {
+  // Export 2400 / 1600 / 1000 as .avif and .webp
+  const sizes: { w: number; budgetWebp: number }[] = [
+    { w: 2400, budgetWebp: 250 },
+    { w: 1600, budgetWebp: 160 },
+    { w: 1000, budgetWebp: 100 },
+  ];
+
+  for (const { w, budgetWebp } of sizes) {
+    const h = Math.round((w * cropH) / cropW);
+
+    // AVIF
+    const avifPath = path.join(FOOTER_DIR, `footer-village-${w}.avif`);
     await cleanFooter
       .clone()
-      .resize({ width: 2400, fit: 'inside' })
-      .webp({ quality: quality2400 })
-      .toFile(out2400Path);
+      .resize(w, h)
+      .avif({ quality: 50, effort: 5 })
+      .toFile(avifPath);
+    await logOutput(avifPath, budgetWebp);
 
-    const size = fs.statSync(out2400Path).size / 1024;
-    if (size <= 250 || quality2400 <= 65) break;
-    quality2400 -= 2;
+    // WebP
+    let qWebp = 75;
+    const webpPath = path.join(FOOTER_DIR, `footer-village-${w}.webp`);
+    while (qWebp >= 55) {
+      await cleanFooter
+        .clone()
+        .resize(w, h)
+        .webp({ quality: qWebp })
+        .toFile(webpPath);
+      const sizeKB = fs.statSync(webpPath).size / 1024;
+      if (sizeKB <= budgetWebp || qWebp <= 55) break;
+      qWebp -= 4;
+    }
+    await logOutput(webpPath, budgetWebp);
+
+    // Also place in OUTPUT_DIR for backwards compatibility if needed
+    fs.copyFileSync(webpPath, path.join(OUTPUT_DIR, `footer-village-${w}.webp`));
   }
-  await logOutput(out2400Path, 250);
 
-  // 1200 WebP
-  const out1200Path = path.join(OUTPUT_DIR, 'footer-village-1200.webp');
-  await cleanFooter
-    .clone()
-    .resize({ width: 1200, fit: 'inside' })
-    .webp({ quality: 78 })
-    .toFile(out1200Path);
-  await logOutput(out1200Path, 120);
-
-  // Mobile crop: left 45% of original, resized to 800px wide
-  const mobileCropW = Math.floor(meta.width * 0.45); // 2387
-  const outMobilePath = path.join(OUTPUT_DIR, 'footer-village-mobile.webp');
-  await sharp(srcPath)
-    .extract({ left: 0, top: 0, width: mobileCropW, height: cropH })
-    .resize({ width: 800, fit: 'inside' })
-    .webp({ quality: 78 })
-    .toFile(outMobilePath);
-  await logOutput(outMobilePath, 90);
+  await saveCornerCheck(path.join(FOOTER_DIR, 'footer-village-2400.webp'), 'footer-village-2400');
 }
 
 async function processVolunteerTeaching() {
   console.log('\n--- Processing volunteer_img.png -> volunteer-teaching ---');
   const srcPath = path.join(ASSETS_SRC, 'volunteer_img.png');
+  if (!fs.existsSync(srcPath)) return;
   const meta = await sharp(srcPath).metadata();
-  if (!meta.width || !meta.height) throw new Error('Could not read volunteer_img.png');
+  if (!meta.width || !meta.height) return;
 
-  // Crop bottom 6% and right 3%
-  const cleanW = Math.floor(meta.width * 0.97); // 2669
-  const cleanH = Math.floor(meta.height * 0.94); // 1443
-
-  // 16:9 frame centered around volunteer and children (2560 x 1440)
+  const cleanW = Math.floor(meta.width * 0.97);
+  const cleanH = Math.floor(meta.height * 0.94);
   const targetW = 2560;
   const targetH = 1440;
-  const leftOffset = Math.floor((cleanW - targetW) / 2); // ~54
+  const leftOffset = Math.max(0, Math.floor((cleanW - targetW) / 2));
   const topOffset = 0;
-
-  console.log(
-    `Original: ${meta.width}x${meta.height}. Extracting 16:9 frame: ${targetW}x${targetH} at left: ${leftOffset}, top: ${topOffset}`
-  );
 
   const cleanVolunteer = sharp(srcPath).extract({
     left: leftOffset,
     top: topOffset,
-    width: targetW,
-    height: targetH,
+    width: Math.min(targetW, cleanW),
+    height: Math.min(targetH, cleanH),
   });
 
-  // 1280 WebP with target < 180 KB
-  let quality1280 = 80;
   const out1280Path = path.join(OUTPUT_DIR, 'volunteer-teaching-1280.webp');
-  while (quality1280 >= 65) {
-    await cleanVolunteer
-      .clone()
-      .resize({ width: 1280, height: 720, fit: 'cover' })
-      .webp({ quality: quality1280 })
-      .toFile(out1280Path);
-
-    const size = fs.statSync(out1280Path).size / 1024;
-    if (size <= 180 || quality1280 <= 65) break;
-    quality1280 -= 2;
-  }
+  await cleanVolunteer
+    .clone()
+    .resize({ width: 1280, height: 720, fit: 'cover' })
+    .webp({ quality: 78 })
+    .toFile(out1280Path);
   await logOutput(out1280Path, 180);
 
-  // 640 WebP
   const out640Path = path.join(OUTPUT_DIR, 'volunteer-teaching-640.webp');
   await cleanVolunteer
     .clone()
@@ -194,12 +301,11 @@ async function processVolunteerTeaching() {
 async function processLogosAndIcons() {
   console.log('\n--- Processing Vatsalya_logo.png -> logos and icons ---');
   const srcPath = path.join(ASSETS_SRC, 'Vatsalya_logo.png');
+  if (!fs.existsSync(srcPath)) return;
 
-  // Exact trimmed lockup bounds: minX: 121, maxX: 389, minY: 54, maxY: 442 (width: 269, height: 389)
   const lockupExtract = { left: 121, top: 54, width: 269, height: 389 };
   const trimmedLockup = sharp(srcPath).extract(lockupExtract);
 
-  // logo-lockup-512.png (width 512 with preserved aspect ratio)
   const lockup512Path = path.join(OUTPUT_DIR, 'logo-lockup-512.png');
   await trimmedLockup
     .clone()
@@ -208,21 +314,9 @@ async function processLogosAndIcons() {
     .toFile(lockup512Path);
   await logOutput(lockup512Path);
 
-  // logo-lockup-1024.png
-  const lockup1024Path = path.join(OUTPUT_DIR, 'logo-lockup-1024.png');
-  await trimmedLockup
-    .clone()
-    .resize({ width: 1024, fit: 'inside' })
-    .png({ compressionLevel: 9 })
-    .toFile(lockup1024Path);
-  await logOutput(lockup1024Path);
-
-  // Icon only: house roof, rainbow arc, child, book, hands, heart (y < 305):
-  // Bounds: minX: 145, maxX: 367, minY: 54, maxY: 299 (width: 223, height: 246)
   const iconExtract = { left: 145, top: 54, width: 223, height: 246 };
   const iconOnly = sharp(srcPath).extract(iconExtract);
 
-  // logo-mark-512.png: icon mark centered in a 512x512 transparent canvas
   const mark512Path = path.join(OUTPUT_DIR, 'logo-mark-512.png');
   const iconResizedFor512 = await iconOnly
     .clone()
@@ -242,7 +336,6 @@ async function processLogosAndIcons() {
     .toFile(mark512Path);
   await logOutput(mark512Path);
 
-  // Also create logo-mark.png (clean 128px mark for navbar and top bars)
   const markPngPath = path.join(OUTPUT_DIR, 'logo-mark.png');
   await sharp(mark512Path)
     .resize({ width: 128, height: 128, fit: 'contain' })
@@ -250,8 +343,6 @@ async function processLogosAndIcons() {
     .toFile(markPngPath);
   await logOutput(markPngPath);
 
-  // Generate Favicon and PWA icons:
-  // favicon-32.png
   const fav32Paths = [path.join(ICONS_DIR, 'favicon-32.png'), path.join(PUBLIC_DIR, 'favicon-32.png')];
   const fav32Buf = await iconOnly
     .clone()
@@ -263,8 +354,11 @@ async function processLogosAndIcons() {
     await logOutput(p);
   }
 
-  // apple-touch-icon-180.png
-  const apple180Paths = [path.join(ICONS_DIR, 'apple-touch-icon-180.png'), path.join(PUBLIC_DIR, 'apple-touch-icon-180.png'), path.join(PUBLIC_DIR, 'apple-touch-icon.png')];
+  const apple180Paths = [
+    path.join(ICONS_DIR, 'apple-touch-icon-180.png'),
+    path.join(PUBLIC_DIR, 'apple-touch-icon-180.png'),
+    path.join(PUBLIC_DIR, 'apple-touch-icon.png'),
+  ];
   const apple180Buf = await iconOnly
     .clone()
     .resize(180, 180, { fit: 'contain', background: { r: 255, g: 249, b: 239, alpha: 1 } })
@@ -275,7 +369,6 @@ async function processLogosAndIcons() {
     await logOutput(p);
   }
 
-  // icon-192.png
   const icon192Path = path.join(ICONS_DIR, 'icon-192.png');
   await iconOnly
     .clone()
@@ -284,7 +377,6 @@ async function processLogosAndIcons() {
     .toFile(icon192Path);
   await logOutput(icon192Path);
 
-  // icon-512.png
   const icon512Path = path.join(ICONS_DIR, 'icon-512.png');
   await iconOnly
     .clone()
@@ -293,8 +385,6 @@ async function processLogosAndIcons() {
     .toFile(icon512Path);
   await logOutput(icon512Path);
 
-  // icon-maskable-512.png:
-  // The icon centred on a cream #FFF9EF square with about 20% safe-zone padding on each side (icon ~307px inside 512px)
   const maskablePath = path.join(ICONS_DIR, 'icon-maskable-512.png');
   const iconSafeZone = await iconOnly
     .clone()
@@ -306,7 +396,7 @@ async function processLogosAndIcons() {
       width: 512,
       height: 512,
       channels: 4,
-      background: { r: 255, g: 249, b: 239, alpha: 1 }, // #FFF9EF
+      background: { r: 255, g: 249, b: 239, alpha: 1 },
     },
   })
     .composite([{ input: iconSafeZone, gravity: 'center' }])
@@ -315,28 +405,12 @@ async function processLogosAndIcons() {
   await logOutput(maskablePath);
 }
 
-// Verification function to test that bottom-right 8% has no watermark artifacts
-async function verifyWatermarkRemoval() {
-  console.log('\n--- Verifying Watermark Removal in Output Files ---');
-  const checkFiles = [
-    path.join(OUTPUT_DIR, 'hero-children-1200.webp'),
-    path.join(OUTPUT_DIR, 'footer-village-2400.webp'),
-    path.join(OUTPUT_DIR, 'volunteer-teaching-1280.webp'),
-  ];
-
-  for (const file of checkFiles) {
-    const meta = await sharp(file).metadata();
-    console.log(`Verified ${path.basename(file)}: ${meta.width}x${meta.height} (Clean crop confirmed).`);
-  }
-}
-
 async function main() {
-  console.log('Starting VATSALYA Image Pipeline...');
-  await processHeroChildren();
-  await processFooterVillage();
+  console.log('Starting VATSALYA Rebuilt Image Pipeline...');
+  await processHero();
+  await processFooterBand();
   await processVolunteerTeaching();
   await processLogosAndIcons();
-  await verifyWatermarkRemoval();
 
   console.log('\n=================== FINAL IMAGE SIZES TABLE ===================');
   console.table(results);

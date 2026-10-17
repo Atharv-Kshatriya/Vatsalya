@@ -57,6 +57,12 @@ describe('Design Tokens Contrast Compliance (WCAG AA >= 4.5:1)', () => {
     expect(ratio).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('verifies Accent Headline text on Cream background exceeds 3.0:1 for large text', () => {
+    const ACCENT_HEADLINE = '#D97706';
+    const ratio = contrastRatio(ACCENT_HEADLINE, CREAM);
+    expect(ratio).toBeGreaterThanOrEqual(3.0);
+  });
+
   it('verifies Saffron fails for text on Cream as documented and is restricted to shapes/icons', () => {
     const SAFFRON = '#F59E0B';
     const ratio = contrastRatio(SAFFRON, CREAM);
