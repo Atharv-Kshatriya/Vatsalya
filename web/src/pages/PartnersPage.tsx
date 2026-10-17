@@ -97,6 +97,25 @@ export const PartnersPage: React.FC = () => {
           <p className="text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed">
             Connecting grassroots NGOs, healthcare providers, and child welfare advocates to bridge nutrition, education, and essential care across seasonal migration routes.
           </p>
+
+          <div className="pt-2 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/partners/register"
+              className="px-6 py-3 rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-semibold text-sm shadow-md transition-all inline-flex items-center gap-2 min-h-[46px]"
+            >
+              <HeartHandshake className="w-4 h-4" />
+              <span>Register Facility (Anganwadi / Hospital)</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+
+            <Link
+              to="/partners/dashboard"
+              className="px-6 py-3 rounded-full border-2 border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--tint-mint)] font-semibold text-sm transition-colors min-h-[46px] inline-flex items-center gap-2"
+            >
+              <Building2 className="w-4 h-4" />
+              <span>Access Partner Case Dashboard</span>
+            </Link>
+          </div>
         </div>
 
         {/* Portal Metrics */}
@@ -276,17 +295,18 @@ export const PartnersPage: React.FC = () => {
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-4">
             <Link
-              to="/apply"
+              to="/partners/register"
               className="px-6 py-3 rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-semibold text-sm shadow-md transition-all inline-flex items-center gap-2 min-h-[48px]"
             >
-              <span>Join as a Partner Organization</span>
+              <span>Register Anganwadi / Hospital Facility</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              to="/resources"
-              className="px-6 py-3 rounded-full border-2 border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-white font-semibold text-sm transition-colors min-h-[48px] flex items-center"
+              to="/partners/dashboard"
+              className="px-6 py-3 rounded-full border-2 border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-white font-semibold text-sm transition-colors min-h-[48px] flex items-center gap-2"
             >
-              Partner Toolkit &amp; Guidelines
+              <Building2 className="w-4 h-4" />
+              <span>Open Case Dashboard</span>
             </Link>
           </div>
         </div>

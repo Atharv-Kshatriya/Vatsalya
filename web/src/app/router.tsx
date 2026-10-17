@@ -33,6 +33,8 @@ import { VerifyCertificatePage } from '../pages/VerifyCertificatePage';
 import { AboutPage } from '../pages/AboutPage';
 import { FeaturesPage } from '../pages/FeaturesPage';
 import { ResourcesPage } from '../pages/ResourcesPage';
+import { PartnerRegisterPage } from '../pages/PartnerRegisterPage';
+import { PartnerDashboardPage } from '../pages/PartnerDashboardPage';
 
 export const router = createBrowserRouter([
   {
@@ -50,6 +52,22 @@ export const router = createBrowserRouter([
   {
     path: '/partners',
     element: <PartnersPage />,
+  },
+  {
+    path: '/partners/register',
+    element: <PartnerRegisterPage />,
+  },
+  {
+    path: '/partner/register',
+    element: <PartnerRegisterPage />,
+  },
+  {
+    path: '/partners/dashboard',
+    element: <PartnerDashboardPage />,
+  },
+  {
+    path: '/partner/dashboard',
+    element: <PartnerDashboardPage />,
   },
   {
     path: '/about',
