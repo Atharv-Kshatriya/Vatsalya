@@ -9,16 +9,23 @@ export const PublicNavbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const toggleLanguage = () => {
-    const nextLang = i18n.language === 'mr' ? 'en' : 'mr';
+    const cycle: Record<string, string> = { en: 'mr', mr: 'hi', hi: 'en' };
+    const nextLang = cycle[i18n.language] || 'en';
     i18n.changeLanguage(nextLang);
+  };
+
+  const getLanguageLabel = () => {
+    if (i18n.language === 'mr') return 'मराठी';
+    if (i18n.language === 'hi') return 'हिंदी';
+    return 'English';
   };
 
   const navLinks = [
     { name: t('nav.home'), path: '/' },
-    { name: 'Partners & NGOs', path: '/partners' },
-    { name: 'State Analytics', path: '/analytics' },
-    { name: 'Verify Volunteer', path: '/verify-certificate' },
+    { name: t('nav.about'), path: '/about' },
     { name: t('nav.volunteers'), path: '/volunteers' },
+    { name: t('nav.partners'), path: '/partners' },
+    { name: t('nav.resources'), path: '/resources' },
   ];
 
   return (
@@ -84,7 +91,7 @@ export const PublicNavbar: React.FC = () => {
             aria-label="Switch Language"
           >
             <Globe className="w-3.5 h-3.5 text-primary" />
-            <span>{i18n.language === 'mr' ? 'English' : 'मराठी'}</span>
+            <span>{getLanguageLabel()}</span>
           </button>
 
           {/* Login Pill (Always visible) */}

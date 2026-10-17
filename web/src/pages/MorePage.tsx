@@ -1,8 +1,7 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../lib/supabase';
-import { Globe, Lock, Clock, LogOut, ShieldCheck } from 'lucide-react';
+import { Globe, Lock, Clock, LogOut, ShieldCheck, Award } from 'lucide-react';
 
 export const MorePage: React.FC = () => {
   const { i18n } = useTranslation();
@@ -14,8 +13,15 @@ export const MorePage: React.FC = () => {
   };
 
   const toggleLanguage = () => {
-    const next = i18n.language === 'mr' ? 'en' : 'mr';
+    const cycle: Record<string, string> = { en: 'mr', mr: 'hi', hi: 'en' };
+    const next = cycle[i18n.language] || 'en';
     i18n.changeLanguage(next);
+  };
+
+  const getLanguageName = () => {
+    if (i18n.language === 'mr') return 'मराठी (MR)';
+    if (i18n.language === 'hi') return 'हिंदी (HI)';
+    return 'English (EN)';
   };
 
   return (
@@ -52,8 +58,23 @@ export const MorePage: React.FC = () => {
             <Globe className="w-5 h-5 text-primary" />
             <span>App Language</span>
           </span>
-          <span className="font-semibold text-primary">{i18n.language === 'mr' ? 'मराठी' : 'English'}</span>
+          <span className="font-semibold text-primary">{getLanguageName()}</span>
         </button>
+
+        {/* Volunteer Service Credential */}
+        <Link
+          to="/verify/cert/VAT-7F92A1"
+          className="w-full py-4 flex items-center justify-between hover:text-primary transition-colors text-left"
+        >
+          <span className="flex items-center gap-3">
+            <Award className="w-5 h-5 text-accent-text" />
+            <div>
+              <div className="font-semibold text-ink">Volunteer Service Credential</div>
+              <div className="text-xs text-ink-muted">View & print official tamper-evident certificate</div>
+            </div>
+          </span>
+          <span className="text-xs text-primary font-bold px-2.5 py-1 bg-mint rounded-full">VAT-7F92A1</span>
+        </Link>
 
         {/* Device PIN */}
         <div className="py-4 flex items-center justify-between">
@@ -63,54 +84,6 @@ export const MorePage: React.FC = () => {
           </span>
           <span className="text-xs text-success font-semibold px-2.5 py-1 bg-mint rounded-full">Configured</span>
         </div>
-
-        {/* Transfer Migrant Child */}
-        <button
-          onClick={() => navigate('/app/transfer')}
-          className="w-full py-4 flex items-center justify-between hover:text-primary transition-colors text-left"
-        >
-          <span className="flex items-center gap-3">
-            <ShieldCheck className="w-5 h-5 text-primary" />
-            <span>Transfer Migrant Child (Case Code)</span>
-          </span>
-          <span className="text-xs text-primary font-semibold">⇄ Transfer</span>
-        </button>
-
-        {/* Partner Referrals */}
-        <button
-          onClick={() => navigate('/app/partners')}
-          className="w-full py-4 flex items-center justify-between hover:text-primary transition-colors text-left"
-        >
-          <span className="flex items-center gap-3">
-            <Globe className="w-5 h-5 text-accent-text" />
-            <span>NGO Partner Referral Network</span>
-          </span>
-          <span className="text-xs text-accent-text font-semibold">Active</span>
-        </button>
-
-        {/* State Analytics */}
-        <button
-          onClick={() => navigate('/app/analytics')}
-          className="w-full py-4 flex items-center justify-between hover:text-primary transition-colors text-left"
-        >
-          <span className="flex items-center gap-3">
-            <Clock className="w-5 h-5 text-primary" />
-            <span>Maharashtra Migration Analytics</span>
-          </span>
-          <span className="text-xs text-primary font-semibold">View</span>
-        </button>
-
-        {/* Public Certificate */}
-        <button
-          onClick={() => navigate('/verify-certificate')}
-          className="w-full py-4 flex items-center justify-between hover:text-primary transition-colors text-left"
-        >
-          <span className="flex items-center gap-3">
-            <ShieldCheck className="w-5 h-5 text-emerald-600" />
-            <span>Verify Volunteer Certificate</span>
-          </span>
-          <span className="text-xs text-emerald-700 font-semibold">VAT-2026</span>
-        </button>
 
         {/* Sign Out */}
         <button

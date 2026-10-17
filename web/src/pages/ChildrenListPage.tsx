@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { UserPlus, Search, ArrowRight, ShieldCheck } from 'lucide-react';
+import { UserPlus, Search, ArrowRight, ShieldCheck, QrCode } from 'lucide-react';
 
 export const ChildrenListPage: React.FC = () => {
   const { t } = useTranslation();
@@ -16,12 +16,13 @@ export const ChildrenListPage: React.FC = () => {
           <p className="text-xs text-ink-muted">Assigned Village: Demo Village A • 6 Active Children</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
-            to="/app/transfer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-primary/30 bg-mint/40 hover:bg-mint text-primary-deep font-bold text-xs shadow-sm transition-all min-h-[44px]"
+            to="/app/transfer/receive"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-primary/30 bg-mint text-primary hover:bg-mint/80 font-bold text-xs shadow-sm transition-all min-h-[44px]"
           >
-            <span>⇄ Transfer Migrant Child</span>
+            <QrCode className="w-4 h-4" />
+            <span>Receive Migrant (Passport)</span>
           </Link>
           <Link
             to="/app/children/new"

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Calendar, Play, Sparkles, BookOpen, Clock } from 'lucide-react';
+import { Calendar, Play, Sparkles, BookOpen, Clock, QrCode, UserPlus } from 'lucide-react';
 
 export const VolunteerHomePage: React.FC = () => {
   const { t } = useTranslation();
@@ -68,18 +68,19 @@ export const VolunteerHomePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Quick Field Actions */}
+      {/* Quick Field Operations */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
         <Link
-          to="/app/transfer"
+          to="/app/transfer/receive"
           className="p-4 rounded-xl border border-primary/20 bg-surface hover:border-primary/50 shadow-sm flex items-center justify-between transition-all"
         >
           <div>
             <div className="font-bold text-sm text-primary-deep flex items-center gap-1.5 mb-0.5">
-              <span>⇄ Transfer Migrant Child</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint text-primary">Cross-Village</span>
+              <QrCode className="w-4 h-4 text-primary" />
+              <span>Receive Migrant Child</span>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint text-primary">Passport QR</span>
             </div>
-            <p className="text-xs text-ink-muted">Look up a child's case code from another village</p>
+            <p className="text-xs text-ink-muted">Scan or enter case code from child's Learning Passport</p>
           </div>
           <span className="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-primary font-bold">→</span>
         </Link>
@@ -89,10 +90,11 @@ export const VolunteerHomePage: React.FC = () => {
           className="p-4 rounded-xl border border-line bg-surface hover:border-primary/50 shadow-sm flex items-center justify-between transition-all"
         >
           <div>
-            <div className="font-bold text-sm text-ink mb-0.5">
-              + Register New Child (Consent-First)
+            <div className="font-bold text-sm text-ink flex items-center gap-1.5 mb-0.5">
+              <UserPlus className="w-4 h-4 text-accent-text" />
+              <span>Add Child (Consent-First)</span>
             </div>
-            <p className="text-xs text-ink-muted">Capture parent permission & initial baseline</p>
+            <p className="text-xs text-ink-muted">Verify guardian permission & run baseline level check</p>
           </div>
           <span className="w-8 h-8 rounded-full bg-cream flex items-center justify-center text-ink-muted font-bold">→</span>
         </Link>

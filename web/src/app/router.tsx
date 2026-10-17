@@ -24,9 +24,9 @@ import { PlanOverviewPage } from '../pages/PlanOverviewPage';
 import { QuickLogPage } from '../pages/QuickLogPage';
 import { SafeguardingConsolePage } from '../pages/SafeguardingConsolePage';
 import { PassportPrintPage } from '../pages/PassportPrintPage';
-import { ChildTransferPage } from '../pages/ChildTransferPage';
-import { StateAnalyticsPage } from '../pages/StateAnalyticsPage';
-import { CertificateVerifyPage } from '../pages/CertificateVerifyPage';
+import { ReceiveMigrantChildPage } from '../pages/ReceiveMigrantChildPage';
+import { DistrictAnalyticsPage } from '../pages/DistrictAnalyticsPage';
+import { VerifyCertificatePage } from '../pages/VerifyCertificatePage';
 
 export const router = createBrowserRouter([
   {
@@ -44,18 +44,6 @@ export const router = createBrowserRouter([
   {
     path: '/partners',
     element: <PartnersPage />,
-  },
-  {
-    path: '/analytics',
-    element: <StateAnalyticsPage />,
-  },
-  {
-    path: '/verify-certificate',
-    element: <CertificateVerifyPage />,
-  },
-  {
-    path: '/verify/:certId',
-    element: <CertificateVerifyPage />,
   },
   {
     path: '/about',
@@ -80,6 +68,14 @@ export const router = createBrowserRouter([
   {
     path: '/pending',
     element: <PendingPage />,
+  },
+  {
+    path: '/verify/cert/:certCode',
+    element: <VerifyCertificatePage />,
+  },
+  {
+    path: '/verify/:certCode',
+    element: <VerifyCertificatePage />,
   },
   {
     path: '/print/passport/:childId',
@@ -110,10 +106,6 @@ export const router = createBrowserRouter([
         element: <NewChildPage />,
       },
       {
-        path: 'transfer',
-        element: <ChildTransferPage />,
-      },
-      {
         path: 'children/:id',
         element: <ChildProfilePage />,
       },
@@ -142,12 +134,12 @@ export const router = createBrowserRouter([
         element: <MorePage />,
       },
       {
-        path: 'analytics',
-        element: <StateAnalyticsPage />,
+        path: 'transfer/receive',
+        element: <ReceiveMigrantChildPage />,
       },
       {
-        path: 'partners',
-        element: <PartnersPage />,
+        path: 'transfer',
+        element: <ReceiveMigrantChildPage />,
       },
       {
         path: 'urgent',
@@ -176,16 +168,26 @@ export const router = createBrowserRouter([
         element: <CoordinatorGroupsPage />,
       },
       {
+        path: 'analytics',
+        element: <DistrictAnalyticsPage />,
+      },
+      {
         path: 'urgent',
         element: <SafeguardingConsolePage />,
       },
+    ],
+  },
+  {
+    path: '/analytics',
+    element: (
+      <ProtectedRoute allowedRoles={['coordinator', 'admin']}>
+        <AppShell userRole="coordinator" />
+      </ProtectedRoute>
+    ),
+    children: [
       {
-        path: 'analytics',
-        element: <StateAnalyticsPage />,
-      },
-      {
-        path: 'partners',
-        element: <PartnersPage />,
+        index: true,
+        element: <DistrictAnalyticsPage />,
       },
     ],
   },

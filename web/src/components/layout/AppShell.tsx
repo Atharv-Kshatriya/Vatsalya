@@ -16,7 +16,15 @@ export const AppShell: React.FC<AppShellProps> = ({ userRole = 'volunteer' }) =>
   const location = useLocation();
 
   const toggleLanguage = () => {
-    i18n.changeLanguage(i18n.language === 'mr' ? 'en' : 'mr');
+    const cycle: Record<string, string> = { en: 'mr', mr: 'hi', hi: 'en' };
+    const nextLang = cycle[i18n.language] || 'en';
+    i18n.changeLanguage(nextLang);
+  };
+
+  const getLangBadge = () => {
+    if (i18n.language === 'mr') return 'मराठी';
+    if (i18n.language === 'hi') return 'हिंदी';
+    return 'EN';
   };
 
   const isPublicPage = ['/', '/safety', '/privacy', '/about', '/volunteers', '/partners', '/resources', '/login', '/apply'].includes(
@@ -57,7 +65,7 @@ export const AppShell: React.FC<AppShellProps> = ({ userRole = 'volunteer' }) =>
             aria-label="Switch Language"
           >
             <Globe className="w-3.5 h-3.5 text-primary" />
-            <span>{i18n.language === 'mr' ? 'EN' : 'मराठी'}</span>
+            <span>{getLangBadge()}</span>
           </button>
           <Link
             to="/app/more"
