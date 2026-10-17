@@ -3,10 +3,22 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { PublicNavbar } from '../components/layout/PublicNavbar';
 import { DemoRibbon } from '../components/feedback/DemoRibbon';
-import { ArrowRight, Heart, BookOpen, Users, Building, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Heart, BookOpen, Users, Building, ShieldCheck, Globe } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const toggleLanguage = () => {
+    const cycle: Record<string, string> = { en: 'mr', mr: 'hi', hi: 'en' };
+    const nextLang = cycle[i18n.language] || 'en';
+    i18n.changeLanguage(nextLang);
+  };
+
+  const getLanguageName = () => {
+    if (i18n.language === 'mr') return 'मराठी (MR)';
+    if (i18n.language === 'hi') return 'हिंदी (HI)';
+    return 'English (EN)';
+  };
 
   return (
     <div className="min-h-screen bg-cream flex flex-col font-body">
@@ -14,15 +26,15 @@ export const HomePage: React.FC = () => {
       <PublicNavbar />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-cream via-peach/40 to-cream pt-12 pb-24 md:pt-16 md:pb-32 px-4">
-        {/* Soft background hills and decorative blobs */}
-        <div className="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-peach/60 blur-3xl -z-10 pointer-events-none" />
-        <div className="absolute top-1/2 left-0 -ml-24 w-80 h-80 rounded-full bg-mint/50 blur-3xl -z-10 pointer-events-none" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-cream via-peach/30 to-cream pt-10 pb-20 md:pt-14 md:pb-28 px-4">
+        {/* Soft background ambient gradient shapes */}
+        <div className="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-peach/50 blur-3xl -z-10 pointer-events-none" />
+        <div className="absolute top-1/2 left-0 -ml-24 w-80 h-80 rounded-full bg-mint/40 blur-3xl -z-10 pointer-events-none" />
 
-        <div className="container mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="container mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Hero Left Content */}
           <div className="lg:col-span-7 flex flex-col items-start gap-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-line text-xs font-semibold uppercase tracking-wider text-primary">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-line text-xs font-semibold uppercase tracking-wider text-primary shadow-xs">
               <span className="w-2 h-2 rounded-full bg-accent" />
               <span>Connect • Support • Empower</span>
             </div>
@@ -54,7 +66,7 @@ export const HomePage: React.FC = () => {
               </a>
             </div>
 
-            <div className="flex items-center gap-6 pt-4 text-xs font-semibold text-ink-muted">
+            <div className="flex items-center gap-6 pt-2 text-xs font-semibold text-ink-muted">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-success" />
                 Verified Community Safety
@@ -66,56 +78,52 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Hero Right Decorative Graphic */}
-          <div className="lg:col-span-5 relative flex justify-center">
-            <div className="relative w-full max-w-md aspect-square bg-gradient-to-tr from-mint via-surface to-peach rounded-[32px] p-6 shadow-card border border-line flex flex-col justify-between overflow-hidden">
-              <div className="flex justify-between items-start">
-                <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-white shadow-sm">
-                  <Heart className="w-6 h-6 fill-accent text-accent" />
-                </div>
-                <span className="font-script text-2xl text-accent-text -rotate-6 select-none">
-                  Safe, Supported, Seen
-                </span>
-              </div>
+          {/* Hero Right: Children on Charpai with Sun Circle & Real Text Kalam Note */}
+          <div className="lg:col-span-5 relative flex flex-col justify-end items-center max-w-[90%] mx-auto lg:max-w-none pt-4 lg:pt-0">
+            {/* Pale sun circle behind children (CSS radial shape, saffron at ~25% opacity) */}
+            <div
+              className="absolute w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-[#F59E0B]/25 blur-2xl -z-10 pointer-events-none top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+              aria-hidden="true"
+            />
 
-              {/* Central Stylized Vector Artwork */}
-              <div className="my-auto flex flex-col items-center text-center py-6">
-                <div className="w-36 h-36 rounded-full bg-surface/80 border-2 border-primary/20 flex items-center justify-center shadow-inner relative mb-4">
-                  <svg viewBox="0 0 100 100" className="w-24 h-24" fill="none">
-                    <circle cx="50" cy="50" r="42" fill="#E7F5EF" />
-                    {/* Stylized open book and sun */}
-                    <path d="M50 24V40" stroke="#F59E0B" strokeWidth="4" strokeLinecap="round" />
-                    <path d="M38 27L44 38" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" />
-                    <path d="M62 27L56 38" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" />
-                    <path
-                      d="M25 65C35 60 45 62 50 68C55 62 65 60 75 65V46C65 42 55 44 50 49C45 44 35 42 25 46V65Z"
-                      fill="#006B62"
-                    />
-                  </svg>
-                </div>
-                <h2 className="font-display font-semibold text-lg text-primary-deep">
-                  Foundational Learning Loop
-                </h2>
-                <p className="text-xs text-ink-muted mt-1 max-w-[260px]">
-                  Consent-first records, daily offline lesson plans, and portable learning passports.
-                </p>
-              </div>
-
-              <div className="bg-surface/90 rounded-2xl p-3 border border-line/60 flex items-center justify-between text-xs">
-                <span className="font-medium text-ink">Illustrative model</span>
-                <span className="text-primary font-bold">Maharashtra Pilot</span>
-              </div>
+            {/* Handwritten note as real text in Kalam font, rotated ~ -8 deg, top right */}
+            <div className="absolute -top-3 right-2 sm:right-6 z-20 hidden min-[480px]:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface/95 border border-primary/20 shadow-sm font-script text-lg sm:text-xl text-primary-deep -rotate-8 select-none motion-safe:transition-opacity">
+              <span>Safe, Supported, Seen</span>
+              <Heart className="w-4 h-4 text-accent fill-accent" />
             </div>
+
+            {/* Hero Children Picture: no lazy loading, fetchPriority high, bottom mask fade */}
+            <picture className="w-full flex justify-center">
+              <source
+                type="image/avif"
+                srcSet="/images/hero-children-1200.avif"
+                sizes="(min-width: 1024px) 50vw, 90vw"
+              />
+              <source
+                type="image/webp"
+                srcSet="/images/hero-children-600.webp 600w, /images/hero-children-1200.webp 1200w"
+                sizes="(min-width: 1024px) 50vw, 90vw"
+              />
+              <img
+                src="/images/hero-children-1200.webp"
+                width={1200}
+                height={649}
+                alt=""
+                role="presentation"
+                fetchPriority="high"
+                className="w-full max-w-[560px] h-auto object-contain [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)] pointer-events-none drop-shadow-sm"
+              />
+            </picture>
           </div>
         </div>
       </section>
 
       {/* Role Cards Section Overlapping Hero */}
-      <section id="learn-more" className="relative -mt-12 z-20 px-4 container mx-auto max-w-6xl pb-20">
+      <section id="learn-more" className="relative -mt-8 z-20 px-4 container mx-auto max-w-6xl pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Card 1: For Volunteers */}
           <Link
-            to="/apply"
+            to="/for-volunteers"
             className="group bg-surface rounded-card p-6 border border-line shadow-card hover:shadow-raised hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
           >
             <div>
@@ -128,7 +136,7 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:underline">
-              <span>Join as Volunteer</span>
+              <span>View Volunteer Guide</span>
               <ArrowRight className="w-4 h-4" />
             </span>
           </Link>
@@ -153,7 +161,7 @@ export const HomePage: React.FC = () => {
             </span>
           </Link>
 
-          {/* Card 3: For NGOs and Partners (Planned) */}
+          {/* Card 3: For Partners */}
           <Link
             to="/partners"
             className="group bg-surface rounded-card p-6 border border-line shadow-card hover:shadow-raised hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
@@ -164,21 +172,21 @@ export const HomePage: React.FC = () => {
               </div>
               <div className="flex items-center justify-between mb-2">
                 <h3 className="font-display font-semibold text-xl text-[#5B4BB7]">For Partners</h3>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#EEEAFB] text-[#5B4BB7] font-semibold">Planned</span>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#EEEAFB] text-[#5B4BB7] font-semibold">Active Hub</span>
               </div>
               <p className="text-ink-muted text-sm leading-relaxed mb-4">
-                Partner network referrals and cross-taluka migration record coordination.
+                Partner network referrals, intake forms, and cross-taluka migration record coordination.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#5B4BB7] group-hover:underline">
-              <span>Learn More</span>
+              <span>Referral Portal</span>
               <ArrowRight className="w-4 h-4" />
             </span>
           </Link>
 
-          {/* Card 4: For District and Taluka Admins (Planned) */}
+          {/* Card 4: How It Works */}
           <Link
-            to="/partners"
+            to="/how-it-works"
             className="group bg-surface rounded-card p-6 border border-line shadow-card hover:shadow-raised hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
           >
             <div>
@@ -186,54 +194,103 @@ export const HomePage: React.FC = () => {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div className="flex items-center justify-between mb-2">
-                <h3 className="font-display font-semibold text-xl text-[#9A5500]">For Admins</h3>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-peach text-[#9A5500] font-semibold">Planned</span>
+                <h3 className="font-display font-semibold text-xl text-[#9A5500]">How It Works</h3>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-peach text-[#9A5500] font-semibold">Core Loop</span>
               </div>
               <p className="text-ink-muted text-sm leading-relaxed mb-4">
-                Aggregated cohort analytics, safeguarding audit compliance and coverage reports.
+                Consent-first enrolment, foundational literacy & numeracy, and portable learning passports.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#9A5500] group-hover:underline">
-              <span>Learn More</span>
+              <span>Explore Loop</span>
               <ArrowRight className="w-4 h-4" />
             </span>
           </Link>
         </div>
       </section>
 
-      {/* Closing Band */}
-      <section className="bg-surface border-t border-line py-16 px-4 text-center mt-auto">
-        <div className="container mx-auto max-w-2xl flex flex-col items-center gap-4">
-          <p className="font-script text-2xl sm:text-3xl text-accent-text">
-            Together for a more inclusive tomorrow
-          </p>
-          <div className="w-12 h-0.5 bg-line rounded-full flex items-center justify-center">
-            <Heart className="w-4 h-4 text-accent fill-accent bg-surface px-0.5" />
+      {/* Closing Band with footer-village background */}
+      <section className="relative overflow-hidden pt-16 pb-20 px-4 mt-auto">
+        {/* Full-width footer village background with cream-to-transparent gradient blend */}
+        <div className="absolute inset-0 w-full h-full -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+          <picture className="w-full h-full">
+            <source media="(max-width: 640px)" srcSet="/images/footer-village-mobile.webp" />
+            <source srcSet="/images/footer-village-1200.webp 1200w, /images/footer-village-2400.webp 2400w" />
+            <img
+              src="/images/footer-village-2400.webp"
+              alt=""
+              role="presentation"
+              loading="lazy"
+              className="w-full h-full object-cover object-bottom"
+            />
+          </picture>
+          <div className="absolute inset-0 bg-gradient-to-b from-cream via-cream/70 to-transparent" />
+        </div>
+
+        {/* Center Sky Area Content with White 75% High Contrast Panel */}
+        <div className="container mx-auto max-w-2xl text-center space-y-6">
+          <div className="bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-line/70 shadow-sm space-y-4">
+            {/* Full Lockup Logo with ample clear space */}
+            <div className="flex justify-center mb-2">
+              <img
+                src="/images/logo-lockup-512.png"
+                alt="VATSALYA"
+                width={180}
+                height={260}
+                className="w-[160px] sm:w-[180px] h-auto object-contain"
+              />
+            </div>
+
+            <p className="font-script text-2xl sm:text-3xl text-primary-deep leading-relaxed">
+              Together for a more inclusive tomorrow
+            </p>
+
+            <div className="w-16 h-0.5 bg-primary/20 rounded-full mx-auto flex items-center justify-center">
+              <Heart className="w-4 h-4 text-accent fill-accent bg-white px-0.5" />
+            </div>
+
+            <p className="font-sans text-sm sm:text-base font-semibold text-primary-deep tracking-wide">
+              VATSALYA | Education • Health • Safety • Opportunity
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-6 text-xs text-ink font-medium">
+              <Link to="/safety" className="hover:text-primary underline">
+                Safety & Safeguarding
+              </Link>
+              <Link to="/privacy" className="hover:text-primary underline">
+                Privacy Policy
+              </Link>
+              <Link to="/partners" className="hover:text-primary underline">
+                Partners & NGOs
+              </Link>
+              <Link to="/for-volunteers" className="hover:text-primary underline">
+                Volunteers
+              </Link>
+            </div>
+
+            {/* Language Switcher and Illustrative Note */}
+            <div className="pt-3 border-t border-line/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <button
+                onClick={toggleLanguage}
+                type="button"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line bg-surface text-ink hover:text-primary font-semibold transition-colors"
+                aria-label="Switch Language"
+              >
+                <Globe className="w-3.5 h-3.5 text-primary" />
+                <span>{getLanguageName()}</span>
+              </button>
+
+              <span className="text-[12px] text-ink-muted">
+                Illustrative images • Synthetic demo data
+              </span>
+            </div>
           </div>
-          <p className="text-sm sm:text-base font-medium text-ink">
-            VATSALYA | Education • Health • Safety • Opportunity
-          </p>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-cream border-t border-line py-8 px-4 text-xs text-ink-muted">
-        <div className="container mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            © {new Date().getFullYear()} VATSALYA Platform. Built for community-led child welfare.
-          </div>
-          <div className="flex items-center gap-6 font-medium">
-            <Link to="/safety" className="hover:text-primary transition-colors">
-              Safety & Safeguarding
-            </Link>
-            <Link to="/privacy" className="hover:text-primary transition-colors">
-              Privacy Policy
-            </Link>
-            <Link to="/login" className="hover:text-primary transition-colors">
-              Staff Login
-            </Link>
-          </div>
-        </div>
+      {/* Minimal Bottom Bar */}
+      <footer className="bg-cream border-t border-line py-4 px-4 text-center text-xs text-ink-muted">
+        <p>© {new Date().getFullYear()} VATSALYA Platform. Built for community-led child welfare in Maharashtra.</p>
       </footer>
     </div>
   );

@@ -11,5 +11,6 @@ This document lists all tasks that require human decision, legal review, transla
 - [ ] Choose the pilot village, partner NGO and session schedule.
 - [ ] Confirm the Supabase India region and data residency (e.g. `ap-south-1` Mumbai).
 - [ ] Run one backup restore drill into a scratch project before real use.
-- [ ] Redraw the logo as SVG with text outlined; produce 32, 180, 192, 512 and maskable 512 icons (never recolour or stretch it).
-- [ ] Replace AI-generated hero artwork with illustration or consented photography for the live product, or label it illustrative.
+- [ ] Redraw the logo as SVG with text outlined; produce logo-mark-onecolor-teal.svg and logo-mark-onecolor-white.svg; replace logo-lockup PNG with a hand-redrawn SVG with outlined text.
+- [ ] Replace AI-generated reference artwork (hero children on charpai and volunteer teaching) with commissioned illustration or consented photography before any real pilot or press use.
+- [ ] Native Marathi and Hindi review of image captions ("Illustrative image" / "काल्पनिक चित्र") and handwritten note ("Safe, Supported, Seen").

@@ -74,7 +74,18 @@ export const LoginPage: React.FC = () => {
       <DemoRibbon />
       <PublicNavbar />
 
-      <main className="flex-1 flex items-center justify-center px-4 py-12">
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12">
+        {/* Full Lockup Logo above card with clear space */}
+        <div className="flex justify-center mb-6">
+          <img
+            src="/images/logo-lockup-512.png"
+            alt="VATSALYA"
+            width={180}
+            height={260}
+            className="w-[180px] h-auto object-contain"
+          />
+        </div>
+
         <div className="w-full max-w-md bg-surface rounded-card p-8 border border-line shadow-card">
           <div className="text-center mb-6">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-primary-deep">

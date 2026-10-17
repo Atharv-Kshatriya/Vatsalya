@@ -4,6 +4,8 @@ import { SafetyPage } from '../pages/SafetyPage';
 import { PrivacyPage } from '../pages/PrivacyPage';
 import { LoginPage } from '../pages/LoginPage';
 import { ApplyPage } from '../pages/ApplyPage';
+import { ForVolunteersPage } from '../pages/ForVolunteersPage';
+import { HowItWorksPage } from '../pages/HowItWorksPage';
 import { PendingPage } from '../pages/PendingPage';
 import { PartnersPage } from '../pages/PartnersPage';
 import { AppShell } from '../components/layout/AppShell';
@@ -51,7 +53,15 @@ export const router = createBrowserRouter([
   },
   {
     path: '/volunteers',
-    element: <ApplyPage />,
+    element: <ForVolunteersPage />,
+  },
+  {
+    path: '/for-volunteers',
+    element: <ForVolunteersPage />,
+  },
+  {
+    path: '/how-it-works',
+    element: <HowItWorksPage />,
   },
   {
     path: '/resources',

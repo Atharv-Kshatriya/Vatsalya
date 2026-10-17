@@ -38,14 +38,16 @@ export const AppShell: React.FC<AppShellProps> = ({ userRole = 'volunteer' }) =>
 
       {/* App Top Bar */}
       <header className="h-16 bg-surface border-b border-line px-4 flex items-center justify-between sticky top-0 z-30 shadow-sm">
-        <Link to={userRole === 'coordinator' ? '/coord' : '/app'} className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-mint flex items-center justify-center border border-primary/20">
-            <svg viewBox="0 0 48 48" className="w-5 h-5" fill="none">
-              <path d="M24 16C21.5 12 16 12.5 14 16.5C12 20.5 15.5 25 24 31C32.5 25 36 20.5 34 16.5C32 12.5 26.5 12 24 16Z" fill="#F59E0B" />
-              <path d="M12 30C16 35 21 38 24 38C27 38 32 35 36 30" stroke="#006B62" strokeWidth="3" strokeLinecap="round" />
-            </svg>
-          </div>
-          <span className="font-display font-bold text-lg text-primary">VATSALYA</span>
+        <Link to={userRole === 'coordinator' ? '/coord' : '/app'} className="flex items-center gap-2.5">
+          <img
+            src="/images/logo-mark.png"
+            alt=""
+            role="presentation"
+            width="34"
+            height="34"
+            className="w-[34px] h-[34px] object-contain"
+          />
+          <span className="font-display font-bold text-lg text-primary-deep">VATSALYA</span>
           <span className="text-xs px-2 py-0.5 rounded-full bg-mint text-primary font-medium capitalize">
             {userRole}
           </span>

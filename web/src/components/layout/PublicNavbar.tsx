@@ -22,10 +22,10 @@ export const PublicNavbar: React.FC = () => {
 
   const navLinks = [
     { name: t('nav.home'), path: '/' },
-    { name: t('nav.about'), path: '/about' },
-    { name: t('nav.volunteers'), path: '/volunteers' },
+    { name: t('nav.volunteers'), path: '/for-volunteers' },
+    { name: 'How It Works', path: '/how-it-works' },
     { name: t('nav.partners'), path: '/partners' },
-    { name: t('nav.resources'), path: '/resources' },
+    { name: t('nav.about'), path: '/about' },
   ];
 
   return (
@@ -47,16 +47,18 @@ export const PublicNavbar: React.FC = () => {
       {/* Main navigation bar */}
       <nav className="container mx-auto px-4 py-3 flex items-center justify-between">
         {/* Brand Header Mark */}
-        <Link to="/" className="flex items-center gap-3 group focus-visible:ring-2 focus-visible:ring-primary rounded-xl p-1">
-          <div className="w-10 h-10 rounded-full bg-mint flex items-center justify-center border border-primary/20 group-hover:scale-105 transition-transform duration-150">
-            <svg viewBox="0 0 48 48" className="w-6 h-6" fill="none">
-              <path d="M24 16C21.5 12 16 12.5 14 16.5C12 20.5 15.5 25 24 31C32.5 25 36 20.5 34 16.5C32 12.5 26.5 12 24 16Z" fill="#F59E0B" />
-              <path d="M12 30C16 35 21 38 24 38C27 38 32 35 36 30" stroke="#006B62" strokeWidth="3" strokeLinecap="round" />
-            </svg>
-          </div>
+        <Link to="/" className="flex items-center gap-2 sm:gap-3 group focus-visible:ring-2 focus-visible:ring-primary rounded-xl p-1 flex-shrink-0">
+          <img
+            src="/images/logo-mark.png"
+            alt=""
+            role="presentation"
+            width="40"
+            height="40"
+            className="w-8 h-8 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform duration-150"
+          />
           <div>
-            <div className="font-display font-bold text-xl tracking-tight text-primary">VATSALYA</div>
-            <div className="text-xs text-ink-muted font-medium -mt-1">{t('app.tagline')}</div>
+            <div className="font-display font-bold text-lg sm:text-xl tracking-tight text-primary-deep leading-tight">VATSALYA</div>
+            <div className="hidden min-[420px]:block font-sans font-medium text-[11px] sm:text-[13px] tracking-[0.08em] text-ink-muted -mt-0.5">Every Child Matters</div>
           </div>
         </Link>
 
@@ -82,22 +84,22 @@ export const PublicNavbar: React.FC = () => {
         </div>
 
         {/* Right side actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
           {/* Language Switcher */}
           <button
             onClick={toggleLanguage}
             type="button"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line text-xs font-semibold text-ink hover:bg-surface transition-colors focus-visible:ring-2 focus-visible:ring-primary min-h-[40px]"
+            className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-line text-xs font-semibold text-ink hover:bg-surface transition-colors focus-visible:ring-2 focus-visible:ring-primary min-h-[38px] sm:min-h-[40px]"
             aria-label="Switch Language"
           >
             <Globe className="w-3.5 h-3.5 text-primary" />
-            <span>{getLanguageLabel()}</span>
+            <span className="hidden min-[380px]:inline">{getLanguageLabel()}</span>
           </button>
 
           {/* Login Pill (Always visible) */}
           <Link
             to="/login"
-            className="px-4 py-2 rounded-full border-2 border-primary text-primary font-medium text-sm hover:bg-mint transition-colors focus-visible:ring-2 focus-visible:ring-primary min-h-[44px] flex items-center justify-center"
+            className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border-2 border-primary text-primary font-medium text-xs sm:text-sm hover:bg-mint transition-colors focus-visible:ring-2 focus-visible:ring-primary min-h-[38px] sm:min-h-[44px] flex items-center justify-center"
           >
             {t('nav.login')}
           </Link>
@@ -113,10 +115,10 @@ export const PublicNavbar: React.FC = () => {
           {/* Mobile menu hamburger toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="min-[1100px]:hidden p-2 text-ink hover:text-primary focus-visible:ring-2 focus-visible:ring-primary rounded-lg min-h-[44px] min-w-[44px] flex items-center justify-center"
+            className="min-[1100px]:hidden p-1.5 sm:p-2 text-ink hover:text-primary focus-visible:ring-2 focus-visible:ring-primary rounded-lg min-h-[38px] min-w-[38px] sm:min-h-[44px] sm:min-w-[44px] flex items-center justify-center"
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
           </button>
         </div>
       </nav>
