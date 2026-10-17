@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { PhoneCall, Globe, Menu, X, ArrowRight } from 'lucide-react';
 
 export const PublicNavbar: React.FC = () => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -14,12 +14,12 @@ export const PublicNavbar: React.FC = () => {
   };
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Features', path: '/features' },
-    { name: 'For Volunteers', path: '/for-volunteers' },
-    { name: 'For Partners', path: '/partners' },
-    { name: 'Resources', path: '/resources' },
+    { name: t('nav.home', 'Home'), path: '/' },
+    { name: t('nav.about', 'About'), path: '/about' },
+    { name: t('nav.features', 'Features'), path: '/features' },
+    { name: t('nav.volunteers', 'For Volunteers'), path: '/for-volunteers' },
+    { name: t('nav.partners', 'For Partners'), path: '/partners' },
+    { name: t('nav.resources', 'Resources'), path: '/resources' },
   ];
 
   return (
@@ -33,7 +33,7 @@ export const PublicNavbar: React.FC = () => {
           <div className="flex items-start sm:items-center gap-2">
             <PhoneCall className="w-4 h-4 text-[var(--color-primary)] flex-shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
             <span className="break-words">
-              Report a child safety concern: call Childline{' '}
+              {t('nav.safetyHotline', 'Report a child safety concern: call Childline')}{' '}
               <a
                 href="tel:1098"
                 className="underline font-bold text-[var(--color-primary-deep)] hover:text-[var(--color-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded px-0.5"
@@ -45,7 +45,7 @@ export const PublicNavbar: React.FC = () => {
 
           <div className="flex items-center gap-2 text-sm font-bold">
             <span>
-              Emergency{' '}
+              {t('nav.emergency', 'Emergency')}{' '}
               <a
                 href="tel:112"
                 className="underline font-bold text-[var(--color-primary-deep)] hover:text-[var(--color-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] rounded px-0.5"
@@ -125,17 +125,17 @@ export const PublicNavbar: React.FC = () => {
               to="/login"
               className="px-3 sm:w-[108px] h-[38px] sm:h-[44px] rounded-full border-2 border-[var(--color-primary)] text-[var(--color-primary)] font-semibold text-xs sm:text-sm hover:bg-[var(--tint-mint)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] flex items-center justify-center"
             >
-              Login
+              {t('nav.login', 'Login')}
             </Link>
 
             {/* Filled Get Started Pill: 128x44 */}
             <Link
               to="/apply"
               aria-label="Get started: apply as a volunteer"
-              className="hidden sm:flex w-[128px] h-[44px] rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-semibold text-sm shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] items-center justify-center gap-1"
+              className="hidden sm:flex w-[128px] h-[44px] rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-semibold text-sm shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] items-center justify-center gap-1 group"
             >
-              <span>Get Started</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>{t('nav.getStarted', 'Get Started')}</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </Link>
 
             {/* Mobile menu hamburger toggle below 1100px */}
@@ -171,7 +171,7 @@ export const PublicNavbar: React.FC = () => {
                 aria-label="Get started: apply as a volunteer"
                 className="w-full h-[48px] rounded-full bg-[var(--color-primary)] text-white font-semibold text-sm shadow-sm hover:bg-[var(--color-primary-hover)] transition-colors flex items-center justify-center gap-2"
               >
-                <span>Get Started</span>
+                <span>{t('nav.getStarted', 'Get Started')}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

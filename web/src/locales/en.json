@@ -6,13 +6,18 @@
   "nav": {
     "home": "Home",
     "about": "About",
+    "features": "Features",
     "volunteers": "For Volunteers",
     "coordinators": "For Coordinators",
     "partners": "For Partners",
     "resources": "Resources",
     "login": "Login",
     "join": "Join as a Volunteer",
-    "reportConcern": "Report a child safety concern (Call 1098)",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "reportConcern": "Report a child safety concern: call Childline",
+    "safetyHotline": "Report a child safety concern: call Childline",
+    "emergency": "Emergency",
     "today": "Today",
     "children": "Children",
     "log": "Log",
@@ -104,5 +109,41 @@
   "returned": "A quick correction is needed. Tap to see the note.",
   "demo": {
     "ribbon": "DEMO DATA — Synthetic Test Environment"
+  },
+  "hero": {
+    "connect": "Connect",
+    "support": "Support",
+    "empower": "Empower",
+    "titleLine1": "Building Brighter Futures",
+    "titleLine2": "for Every Child",
+    "lead": "VATSALYA is a digital platform that connects vulnerable and migrant children with education, healthcare and essential support — through the power of communities, volunteers and technology.",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "safeSupportedSeen": "Safe, Supported, Seen"
+  },
+  "roles": {
+    "volunteersTitle": "For Volunteers",
+    "volunteersDesc": "Teach, record progress, protect children.",
+    "coordinatorsTitle": "For Coordinators",
+    "coordinatorsDesc": "Approve volunteers, manage groups and verify progress.",
+    "partnersTitle": "For NGOs & Partners",
+    "partnersDesc": "Refer children, track learning passports, coordinate support.",
+    "districtTitle": "For District & Taluka Admins",
+    "districtDesc": "Monitor progress, manage resources, drive change.",
+    "systemTitle": "For System Admins",
+    "systemDesc": "Maintain platform, manage users and settings.",
+    "planned": "Planned",
+    "learnMore": "Learn More"
+  },
+  "closing": {
+    "titleLine1": "Together for",
+    "titleLine2": "a more inclusive tomorrow",
+    "pillars": "VATSALYA | Education • Health • Safety • Opportunity"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "safety": "Safety",
+    "helpResources": "Help & Resources",
+    "copyright": "© {{year}} VATSALYA Platform. Community-Led Child Welfare."
   }
 }

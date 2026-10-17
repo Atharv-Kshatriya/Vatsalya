@@ -53,23 +53,24 @@ export const HowItWorksPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Step 1 Image Card Crop */}
-            <div className="md:col-span-5 flex flex-col items-center space-y-2">
-              <picture className="w-full">
-                <source
-                  srcSet="/images/volunteer-teaching-1280.webp 1280w, /images/volunteer-teaching-640.webp 640w"
-                  sizes="(min-width: 768px) 320px, 90vw"
-                />
-                <img
-                  src="/images/volunteer-teaching-640.webp"
-                  width={640}
-                  height={360}
-                  alt="A volunteer teaching a group of children sitting on a mat outdoors"
-                  loading="lazy"
-                  className="w-full rounded-[20px] shadow-card object-cover aspect-[16/9]"
-                />
-              </picture>
-              <p className="text-sm text-ink-muted text-center">Illustrative image</p>
+            {/* Step 1 Creative Image Showcase */}
+            <div className="md:col-span-5 flex flex-col">
+              <div className="relative rounded-[22px] overflow-hidden border border-line shadow-card bg-surface p-2">
+                <picture className="w-full">
+                  <source
+                    srcSet="/images/volunteer-teaching-1280.webp 1280w, /images/volunteer-teaching-640.webp 640w"
+                    sizes="(min-width: 768px) 320px, 90vw"
+                  />
+                  <img
+                    src="/images/volunteer-teaching-640.webp"
+                    width={640}
+                    height={360}
+                    alt="A volunteer teaching a group of children sitting on a mat outdoors"
+                    loading="lazy"
+                    className="w-full rounded-[16px] object-cover aspect-[16/10]"
+                  />
+                </picture>
+              </div>
             </div>
           </div>
 

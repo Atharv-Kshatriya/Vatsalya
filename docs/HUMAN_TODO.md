@@ -13,4 +13,4 @@ This document lists all tasks that require human decision, legal review, transla
 - [ ] Run one backup restore drill into a scratch project before real use.
 - [ ] Redraw the logo as SVG with text outlined; produce logo-mark-onecolor-teal.svg and logo-mark-onecolor-white.svg; replace logo-lockup PNG with a hand-redrawn SVG with outlined text.
 - [ ] Replace the AI-generated hero and footer art with illustration or consented photography before any real pilot or press use.
-- [ ] Native Marathi and Hindi review of image captions ("Illustrative image" / "काल्पनिक चित्र") and handwritten note ("Safe, Supported, Seen").
+- [ ] Native Marathi and Hindi review of handwritten note ("Safe, Supported, Seen" / "सुरक्षित • समर्थित • सक्षम").

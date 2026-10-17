@@ -46,7 +46,28 @@ html, body {
   background: linear-gradient(180deg, var(--color-bg) 0%, #FFF3DE 100%);
 }
 
+/* Soft overlay safety net: melts any remaining edge into the background */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--color-bg) 0%, var(--color-bg) 28%, rgba(255, 249, 239, 0) 58%),
+    linear-gradient(180deg, rgba(255, 249, 239, 0) 82%, var(--color-bg) 100%);
+  z-index: 1;
+}
+
+@media (max-width: 1099px) {
+  .hero::after {
+    background:
+      linear-gradient(180deg, var(--color-bg) 0%, rgba(255, 249, 239, 0) 25%, rgba(255, 249, 239, 0) 78%, var(--color-bg) 100%);
+  }
+}
+
 .hero__copy {
+  position: relative;
+  z-index: 2;
   padding-block: 32px 24px;
 }
 
@@ -55,7 +76,7 @@ html, body {
   margin: 0;
   width: 100%;
   aspect-ratio: 3 / 2;
-  background: var(--color-bg) center / cover no-repeat;
+  background: radial-gradient(circle at 75% 50%, rgba(255, 214, 140, 0.35) 0%, transparent 70%), var(--color-bg);
 }
 
 .hero__art img {
@@ -64,8 +85,8 @@ html, body {
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
 }
 
 .hero h1 {
@@ -100,10 +121,12 @@ html, body {
 
 .dot--saffron {
   background-color: var(--color-accent);
+  animation: shimmerDot 2.4s ease-in-out infinite;
 }
 
 .dot--blue {
   background-color: #1D6FA5;
+  animation: shimmerDot 2.4s ease-in-out infinite 0.8s;
 }
 
 .hero__actions {
@@ -131,7 +154,7 @@ html, body {
   color: var(--color-primary-deep);
   transform: rotate(-8deg);
   user-select: none;
-  animation: noteFadeIn 400ms ease-out forwards;
+  animation: noteFadeIn 400ms ease-out forwards, floatGentle 4s ease-in-out infinite 400ms;
   z-index: 20;
 }
 
@@ -144,6 +167,49 @@ html, body {
     opacity: 1;
     transform: rotate(-8deg) scale(1);
   }
+}
+
+/* Playful & creative keyframes */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: rotate(-8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-7deg) translateY(-5px);
+  }
+}
+
+@keyframes pulseHeart {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes shimmerDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.3);
+  }
+}
+
+.pulse-heart {
+  display: inline-block;
+  animation: pulseHeart 2.5s ease-in-out infinite;
+}
+
+.role-card-hover {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.role-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px -6px rgba(23, 59, 58, 0.12), 0 4px 12px -2px rgba(23, 59, 58, 0.08);
 }
 
 /* TABLET 768 to 1099: stacked */
@@ -184,11 +250,13 @@ html, body {
     z-index: 1;
   }
   .hero__art img {
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20%),
-                        linear-gradient(to bottom, transparent 0, #000 16%, #000 90%, transparent 100%);
+    -webkit-mask-image:
+      linear-gradient(to right,  transparent 0%, #000 28%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent 0, #000 20%),
-                linear-gradient(to bottom, transparent 0, #000 16%, #000 90%, transparent 100%);
+    mask-image:
+      linear-gradient(to right,  transparent 0%, #000 28%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
     mask-composite: intersect;
   }
   .hero__note {

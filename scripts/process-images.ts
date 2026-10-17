@@ -212,9 +212,9 @@ async function processFooterBand() {
   const meta = await sharp(srcPath).metadata();
   if (!meta.width || !meta.height) throw new Error('Could not read footer_img.png');
 
-  // Crop away bottom-right sparkle (bottom 4%, right 1.5%)
-  const cropW = Math.floor(meta.width * 0.985); // 5226
-  const cropH = Math.floor(meta.height * 0.96); // 737
+  // Crop away Gemini logo star at bottom-right (star is at x ~ 5180, so crop to x <= 5040, height <= 720)
+  const cropW = Math.min(5040, Math.floor(meta.width * 0.95));
+  const cropH = Math.min(720, Math.floor(meta.height * 0.94));
   console.log(`Original: ${meta.width}x${meta.height}. Cropping to: ${cropW}x${cropH} (aspect ${(cropW / cropH).toFixed(2)}:1)`);
 
   const cleanFooter = sharp(srcPath).extract({ left: 0, top: 0, width: cropW, height: cropH });

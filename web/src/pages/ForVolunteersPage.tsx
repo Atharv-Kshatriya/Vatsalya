@@ -60,23 +60,35 @@ export const ForVolunteersPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right: Volunteer Teaching Image (right on desktop, below heading on mobile) */}
-            <div className="lg:col-span-5 flex flex-col items-center space-y-2">
-              <picture className="w-full">
-                <source
-                  srcSet="/images/volunteer-teaching-1280.webp 1280w, /images/volunteer-teaching-640.webp 640w"
-                  sizes="(min-width: 1024px) 50vw, 90vw"
-                />
-                <img
-                  src="/images/volunteer-teaching-1280.webp"
-                  width={1280}
-                  height={720}
-                  alt="A volunteer teaching a group of children sitting on a mat outdoors"
-                  loading="lazy"
-                  className="w-full rounded-[20px] shadow-card object-cover aspect-[16/9]"
-                />
-              </picture>
-              <p className="text-sm text-ink-muted text-center">Illustrative image</p>
+            {/* Right: Volunteer Teaching Creative Showcase */}
+            <div className="lg:col-span-5 relative group">
+              <div className="relative rounded-[28px] overflow-hidden border border-line/80 shadow-card bg-surface p-2">
+                <picture className="w-full">
+                  <source
+                    srcSet="/images/volunteer-teaching-1280.webp 1280w, /images/volunteer-teaching-640.webp 640w"
+                    sizes="(min-width: 1024px) 50vw, 90vw"
+                  />
+                  <img
+                    src="/images/volunteer-teaching-1280.webp"
+                    width={1280}
+                    height={720}
+                    alt="A volunteer teaching a group of children sitting on a mat outdoors"
+                    loading="lazy"
+                    className="w-full rounded-[22px] object-cover aspect-[16/10] group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                </picture>
+
+                {/* Floating Creative Accent Badge */}
+                <div className="absolute bottom-5 left-5 right-5 p-3.5 rounded-2xl bg-white/90 backdrop-blur-md border border-white/60 shadow-md flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-mint text-primary flex items-center justify-center flex-shrink-0">
+                    <Sparkles className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-primary-deep">Community Learning Pods</p>
+                    <p className="text-[11px] text-ink-muted">Active volunteer-led pods across Beed & Jalna</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

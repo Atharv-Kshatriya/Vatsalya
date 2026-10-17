@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const toggleLanguage = () => {
     const nextLang = i18n.language === 'mr' ? 'en' : 'mr';
@@ -31,38 +31,38 @@ export const HomePage: React.FC = () => {
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero__copy">
             <p className="eyebrow">
-              <span className="text-[var(--color-primary-deep)]">Connect</span>{' '}
+              <span className="text-[var(--color-primary-deep)]">{t('hero.connect', 'Connect')}</span>{' '}
               <i className="dot dot--saffron" aria-hidden="true" />{' '}
-              <span className="text-[var(--color-primary)]">Support</span>{' '}
+              <span className="text-[var(--color-primary)]">{t('hero.support', 'Support')}</span>{' '}
               <i className="dot dot--blue" aria-hidden="true" />{' '}
-              <span className="text-[#1D6FA5]">Empower</span>
+              <span className="text-[#1D6FA5]">{t('hero.empower', 'Empower')}</span>
             </p>
 
             <h1 id="hero-title" className="font-display font-bold">
-              Building Brighter Futures
+              {t('hero.titleLine1', 'Building Brighter Futures')}
               <br />
-              <span className="hero__accent">for Every Child</span>
+              <span className="hero__accent">{t('hero.titleLine2', 'for Every Child')}</span>
             </h1>
 
             <p className="lead text-base sm:text-lg text-[var(--color-text)] leading-relaxed max-w-xl my-4">
-              VATSALYA is a digital platform that connects vulnerable and migrant children with education, healthcare and essential support — through the power of communities, volunteers and technology.
+              {t('hero.lead', 'VATSALYA is a digital platform that connects vulnerable and migrant children with education, healthcare and essential support — through the power of communities, volunteers and technology.')}
             </p>
 
             <div className="hero__actions">
               <Link
                 to="/apply"
                 aria-label="Get started: apply as a volunteer"
-                className="w-[164px] h-[46px] rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-semibold text-sm shadow-md flex items-center justify-center gap-1.5 transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                className="w-[164px] h-[46px] rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-semibold text-sm shadow-md flex items-center justify-center gap-1.5 transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] group hover:shadow-lg hover:-translate-y-0.5"
               >
-                <span>Get Started</span>
-                <span aria-hidden="true">→</span>
+                <span>{t('hero.getStarted', 'Get Started')}</span>
+                <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform">→</span>
               </Link>
 
               <a
                 href="#roles"
-                className="w-[148px] h-[46px] rounded-full border-2 border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--tint-mint)] font-semibold text-sm flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                className="w-[148px] h-[46px] rounded-full border-2 border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--tint-mint)] font-semibold text-sm flex items-center justify-center transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] hover:-translate-y-0.5"
               >
-                Learn More
+                {t('hero.learnMore', 'Learn More')}
               </a>
             </div>
           </div>
@@ -106,9 +106,9 @@ export const HomePage: React.FC = () => {
             </picture>
 
             <span className="hero__note">
-              <span>Safe, Supported, Seen</span>
+              <span>{t('hero.safeSupportedSeen', 'Safe, Supported, Seen')}</span>
               <svg
-                className="w-4 h-4 text-[var(--color-primary-deep)] fill-none stroke-current inline-block ml-1"
+                className="w-4 h-4 text-[var(--color-primary-deep)] fill-none stroke-current inline-block ml-1 pulse-heart"
                 viewBox="0 0 24 24"
                 strokeWidth="2"
                 strokeLinecap="round"
@@ -129,19 +129,19 @@ export const HomePage: React.FC = () => {
               <Link
                 to="/for-volunteers"
                 aria-label="Learn more: For Volunteers"
-                className="group p-5 rounded-[20px] bg-[var(--color-bg)]/40 hover:bg-[var(--tint-mint)]/50 border border-[var(--color-border)]/60 transition-all duration-150 hover:-translate-y-1 hover:shadow-md flex flex-col items-center text-center focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                className="group p-5 rounded-[20px] bg-[var(--color-bg)]/40 hover:bg-[var(--tint-mint)]/50 border border-[var(--color-border)]/60 role-card-hover flex flex-col items-center text-center focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
-                <div className="w-[76px] h-[76px] rounded-full bg-[var(--role-volunteer-bg)] text-[var(--role-volunteer-fg)] flex items-center justify-center mb-3.5 group-hover:scale-105 transition-transform">
+                <div className="w-[76px] h-[76px] rounded-full bg-[var(--role-volunteer-bg)] text-[var(--role-volunteer-fg)] flex items-center justify-center mb-3.5 group-hover:scale-110 group-hover:rotate-2 transition-transform duration-200">
                   <BookOpen className="w-8 h-8" aria-hidden="true" />
                 </div>
                 <h2 className="font-display font-semibold text-[18px] text-[var(--role-volunteer-fg)] mb-2">
-                  For Volunteers
+                  {t('roles.volunteersTitle', 'For Volunteers')}
                 </h2>
                 <p className="text-sm text-[var(--color-text-muted)] leading-snug line-clamp-2 mb-4 flex-1">
-                  Collect data, identify needs, make a difference.
+                  {t('roles.volunteersDesc', 'Teach, record progress, protect children.')}
                 </p>
                 <span className="text-sm font-semibold text-[var(--role-volunteer-fg)] group-hover:underline inline-flex items-center gap-1">
-                  Learn More <span>→</span>
+                  {t('roles.learnMore', 'Learn More')} <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </span>
               </Link>
 
@@ -149,19 +149,19 @@ export const HomePage: React.FC = () => {
               <Link
                 to="/coord"
                 aria-label="Learn more: For Coordinators"
-                className="group p-5 rounded-[20px] bg-[var(--color-bg)]/40 hover:bg-[var(--tint-sky)]/50 border border-[var(--color-border)]/60 transition-all duration-150 hover:-translate-y-1 hover:shadow-md flex flex-col items-center text-center focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                className="group p-5 rounded-[20px] bg-[var(--color-bg)]/40 hover:bg-[var(--tint-sky)]/50 border border-[var(--color-border)]/60 role-card-hover flex flex-col items-center text-center focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
-                <div className="w-[76px] h-[76px] rounded-full bg-[var(--role-coordinator-bg)] text-[var(--role-coordinator-fg)] flex items-center justify-center mb-3.5 group-hover:scale-105 transition-transform">
+                <div className="w-[76px] h-[76px] rounded-full bg-[var(--role-coordinator-bg)] text-[var(--role-coordinator-fg)] flex items-center justify-center mb-3.5 group-hover:scale-110 group-hover:rotate-2 transition-transform duration-200">
                   <Users className="w-8 h-8" aria-hidden="true" />
                 </div>
                 <h2 className="font-display font-semibold text-[18px] text-[var(--role-coordinator-fg)] mb-2">
-                  For Coordinators
+                  {t('roles.coordinatorsTitle', 'For Coordinators')}
                 </h2>
                 <p className="text-sm text-[var(--color-text-muted)] leading-snug line-clamp-2 mb-4 flex-1">
-                  Review, verify, and manage field data.
+                  {t('roles.coordinatorsDesc', 'Approve volunteers, manage groups and verify progress.')}
                 </p>
                 <span className="text-sm font-semibold text-[var(--role-coordinator-fg)] group-hover:underline inline-flex items-center gap-1">
-                  Learn More <span>→</span>
+                  {t('roles.learnMore', 'Learn More')} <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </span>
               </Link>
 
@@ -169,24 +169,24 @@ export const HomePage: React.FC = () => {
               <Link
                 to="/partners"
                 aria-label="Learn more: For NGOs & Partners"
-                className="group p-5 rounded-[20px] bg-[var(--color-bg)]/40 hover:bg-[var(--role-partner-bg)]/50 border border-[var(--color-border)]/60 transition-all duration-150 hover:-translate-y-1 hover:shadow-md flex flex-col items-center text-center focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                className="group p-5 rounded-[20px] bg-[var(--color-bg)]/40 hover:bg-[var(--role-partner-bg)]/50 border border-[var(--color-border)]/60 role-card-hover flex flex-col items-center text-center focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
-                <div className="w-[76px] h-[76px] rounded-full bg-[var(--role-partner-bg)] text-[var(--role-partner-fg)] flex items-center justify-center mb-3.5 group-hover:scale-105 transition-transform">
+                <div className="w-[76px] h-[76px] rounded-full bg-[var(--role-partner-bg)] text-[var(--role-partner-fg)] flex items-center justify-center mb-3.5 group-hover:scale-110 group-hover:rotate-2 transition-transform duration-200">
                   <Building2 className="w-8 h-8" aria-hidden="true" />
                 </div>
                 <div className="flex items-center gap-1.5 mb-2">
                   <h2 className="font-display font-semibold text-[18px] text-[var(--role-partner-fg)]">
-                    For NGOs & Partners
+                    {t('roles.partnersTitle', 'For NGOs & Partners')}
                   </h2>
                 </div>
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--tint-peach)] text-[var(--color-accent-text)] mb-2">
-                  Planned
+                  {t('roles.planned', 'Planned')}
                 </span>
                 <p className="text-sm text-[var(--color-text-muted)] leading-snug line-clamp-2 mb-4 flex-1">
-                  Provide services, track referrals, create impact.
+                  {t('roles.partnersDesc', 'Refer children, track learning passports, coordinate support.')}
                 </p>
                 <span className="text-sm font-semibold text-[var(--role-partner-fg)] group-hover:underline inline-flex items-center gap-1">
-                  Learn More <span>→</span>
+                  {t('roles.learnMore', 'Learn More')} <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </span>
               </Link>
 
@@ -194,24 +194,24 @@ export const HomePage: React.FC = () => {
               <Link
                 to="/district"
                 aria-label="Learn more: For District & Taluka Admins"
-                className="group p-5 rounded-[20px] bg-[var(--color-bg)]/40 hover:bg-[var(--role-district-bg)]/50 border border-[var(--color-border)]/60 transition-all duration-150 hover:-translate-y-1 hover:shadow-md flex flex-col items-center text-center focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                className="group p-5 rounded-[20px] bg-[var(--color-bg)]/40 hover:bg-[var(--role-district-bg)]/50 border border-[var(--color-border)]/60 role-card-hover flex flex-col items-center text-center focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
-                <div className="w-[76px] h-[76px] rounded-full bg-[var(--role-district-bg)] text-[var(--role-district-fg)] flex items-center justify-center mb-3.5 group-hover:scale-105 transition-transform">
+                <div className="w-[76px] h-[76px] rounded-full bg-[var(--role-district-bg)] text-[var(--role-district-fg)] flex items-center justify-center mb-3.5 group-hover:scale-110 group-hover:rotate-2 transition-transform duration-200">
                   <Landmark className="w-8 h-8" aria-hidden="true" />
                 </div>
                 <div className="flex items-center gap-1.5 mb-2">
                   <h2 className="font-display font-semibold text-[18px] text-[var(--role-district-fg)]">
-                    For District & Taluka Admins
+                    {t('roles.districtTitle', 'For District & Taluka Admins')}
                   </h2>
                 </div>
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--tint-peach)] text-[var(--color-accent-text)] mb-2">
-                  Planned
+                  {t('roles.planned', 'Planned')}
                 </span>
                 <p className="text-sm text-[var(--color-text-muted)] leading-snug line-clamp-2 mb-4 flex-1">
-                  Monitor progress, manage resources, drive change.
+                  {t('roles.districtDesc', 'Monitor progress, manage resources, drive change.')}
                 </p>
                 <span className="text-sm font-semibold text-[var(--role-district-fg)] group-hover:underline inline-flex items-center gap-1">
-                  Learn More <span>→</span>
+                  {t('roles.learnMore', 'Learn More')} <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </span>
               </Link>
 
@@ -219,19 +219,19 @@ export const HomePage: React.FC = () => {
               <Link
                 to="/login"
                 aria-label="Learn more: For System Admins"
-                className="group p-5 rounded-[20px] bg-[var(--color-bg)]/40 hover:bg-[var(--role-system-bg)]/70 border border-[var(--color-border)]/60 transition-all duration-150 hover:-translate-y-1 hover:shadow-md flex flex-col items-center text-center focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                className="group p-5 rounded-[20px] bg-[var(--color-bg)]/40 hover:bg-[var(--role-system-bg)]/70 border border-[var(--color-border)]/60 role-card-hover flex flex-col items-center text-center focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
-                <div className="w-[76px] h-[76px] rounded-full bg-[var(--role-system-bg)] text-[var(--role-system-fg)] flex items-center justify-center mb-3.5 group-hover:scale-105 transition-transform">
+                <div className="w-[76px] h-[76px] rounded-full bg-[var(--role-system-bg)] text-[var(--role-system-fg)] flex items-center justify-center mb-3.5 group-hover:scale-110 group-hover:rotate-2 transition-transform duration-200">
                   <Settings className="w-8 h-8" aria-hidden="true" />
                 </div>
                 <h2 className="font-display font-semibold text-[18px] text-[var(--role-system-fg)] mb-2">
-                  For System Admins
+                  {t('roles.systemTitle', 'For System Admins')}
                 </h2>
                 <p className="text-sm text-[var(--color-text-muted)] leading-snug line-clamp-2 mb-4 flex-1">
-                  Maintain platform, manage users and settings.
+                  {t('roles.systemDesc', 'Maintain platform, manage users and settings.')}
                 </p>
                 <span className="text-sm font-semibold text-[var(--role-system-fg)] group-hover:underline inline-flex items-center gap-1">
-                  Learn More <span>→</span>
+                  {t('roles.learnMore', 'Learn More')} <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </span>
               </Link>
             </div>
@@ -246,23 +246,23 @@ export const HomePage: React.FC = () => {
             minHeight: 'clamp(180px, 12.6vw, 220px)',
             backgroundImage: `linear-gradient(to bottom, var(--color-bg) 0%, rgba(255, 249, 239, 0.4) 30%, transparent 100%), url('/images/footer/footer-village-2400.webp')`,
             backgroundRepeat: 'no-repeat',
-            backgroundPosition: 'bottom center',
+            backgroundPosition: 'center 20%',
             backgroundSize: 'cover',
           }}
         >
           <div className="py-5 px-4 flex flex-col items-center justify-center max-w-2xl mx-auto z-10">
             {/* Script Heading in Kalam font */}
             <h2 className="font-script text-2xl sm:text-3xl lg:text-4xl text-[var(--color-primary-deep)] leading-tight mb-3">
-              Together for
+              {t('closing.titleLine1', 'Together for')}
               <br />
-              a more inclusive tomorrow
+              {t('closing.titleLine2', 'a more inclusive tomorrow')}
             </h2>
 
             {/* Divider: two 56px 1px lines either side of a 20px OUTLINE heart */}
             <div className="flex items-center gap-3 my-2" aria-hidden="true">
               <span className="w-14 h-[1px] bg-[var(--color-primary)]/40" />
               <svg
-                className="w-5 h-5 text-[var(--color-primary)] fill-none stroke-current"
+                className="w-5 h-5 text-[var(--color-primary)] fill-none stroke-current pulse-heart"
                 viewBox="0 0 24 24"
                 strokeWidth="2"
                 strokeLinecap="round"
@@ -276,7 +276,7 @@ export const HomePage: React.FC = () => {
             {/* VATSALYA Pillars on gentle frosted backdrop for contrast */}
             <div className="mt-1 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-sm border border-line/30 shadow-xs">
               <p className="font-display font-medium text-sm text-[var(--color-primary-deep)] tracking-wide">
-                VATSALYA &nbsp;|&nbsp; Education • Health • Safety • Opportunity
+                {t('closing.pillars', 'VATSALYA | Education • Health • Safety • Opportunity')}
               </p>
             </div>
           </div>
@@ -287,13 +287,13 @@ export const HomePage: React.FC = () => {
           <div className="max-w-[var(--container)] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[var(--color-text-muted)]">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6">
               <Link to="/privacy" className="hover:text-[var(--color-primary)] transition-colors">
-                Privacy
+                {t('footer.privacy', 'Privacy')}
               </Link>
               <Link to="/safety" className="hover:text-[var(--color-primary)] transition-colors">
-                Safety
+                {t('footer.safety', 'Safety')}
               </Link>
               <Link to="/resources" className="hover:text-[var(--color-primary)] transition-colors">
-                Help & Resources
+                {t('footer.helpResources', 'Help & Resources')}
               </Link>
               <button
                 onClick={toggleLanguage}
@@ -306,7 +306,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="text-center sm:text-right">
-              <p>© {new Date().getFullYear()} VATSALYA Platform. Community-Led Child Welfare.</p>
+              <p>{t('footer.copyright', '© {{year}} VATSALYA Platform. Community-Led Child Welfare.', { year: new Date().getFullYear() })}</p>
             </div>
           </div>
         </footer>

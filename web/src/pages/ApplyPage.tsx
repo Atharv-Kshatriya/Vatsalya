@@ -52,23 +52,32 @@ export const ApplyPage: React.FC = () => {
 
       <main className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-4xl w-full">
-          {/* Side Image on Desktop (Hidden under 768px) */}
-          <div className="hidden md:flex flex-col items-center space-y-2">
-            <picture className="w-full">
-              <source
-                srcSet="/images/volunteer-teaching-1280.webp 1280w, /images/volunteer-teaching-640.webp 640w"
-                sizes="(min-width: 1024px) 450px, 380px"
-              />
-              <img
-                src="/images/volunteer-teaching-1280.webp"
-                width={1280}
-                height={720}
-                alt="A volunteer teaching a group of children sitting on a mat outdoors"
-                loading="lazy"
-                className="w-full rounded-[20px] shadow-card object-cover aspect-[16/9]"
-              />
-            </picture>
-            <p className="text-sm text-ink-muted text-center">Illustrative image</p>
+          {/* Creative Volunteer Showcase Card (Hidden under 768px) */}
+          <div className="hidden md:flex flex-col space-y-4">
+            <div className="relative rounded-[28px] overflow-hidden border border-line shadow-card bg-surface p-2.5">
+              <picture className="w-full">
+                <source
+                  srcSet="/images/volunteer-teaching-1280.webp 1280w, /images/volunteer-teaching-640.webp 640w"
+                  sizes="(min-width: 1024px) 450px, 380px"
+                />
+                <img
+                  src="/images/volunteer-teaching-1280.webp"
+                  width={1280}
+                  height={720}
+                  alt="A volunteer teaching a group of children sitting on a mat outdoors"
+                  loading="lazy"
+                  className="w-full rounded-[22px] object-cover aspect-[4/3]"
+                />
+              </picture>
+              <div className="p-4 space-y-1.5">
+                <p className="font-display font-bold text-sm text-primary-deep">
+                  Empowering 450+ Volunteers Across Maharashtra
+                </p>
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Your commitment helps migrant children preserve continuity in foundational literacy and numeracy.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="w-full bg-surface rounded-card p-8 border border-line shadow-card">
