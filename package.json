@@ -15,6 +15,7 @@
     "seed:demo": "tsx scripts/seed-demo.ts"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@supabase/supabase-js": "^2.47.10",
     "@types/node": "^20.17.0",
     "@types/sharp": "^0.32.0",

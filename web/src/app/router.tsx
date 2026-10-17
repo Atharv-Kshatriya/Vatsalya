@@ -8,6 +8,7 @@ import { ForVolunteersPage } from '../pages/ForVolunteersPage';
 import { HowItWorksPage } from '../pages/HowItWorksPage';
 import { PendingPage } from '../pages/PendingPage';
 import { PartnersPage } from '../pages/PartnersPage';
+import { DistrictPage } from '../pages/DistrictPage';
 import { AppShell } from '../components/layout/AppShell';
 import { VolunteerHomePage } from '../pages/VolunteerHomePage';
 import { ChildrenListPage } from '../pages/ChildrenListPage';
@@ -62,6 +63,10 @@ export const router = createBrowserRouter([
   {
     path: '/how-it-works',
     element: <HowItWorksPage />,
+  },
+  {
+    path: '/district',
+    element: <DistrictPage />,
   },
   {
     path: '/resources',
