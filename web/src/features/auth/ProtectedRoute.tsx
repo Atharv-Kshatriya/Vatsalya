@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth, UserRole } from './AuthContext';
 import { useTranslation } from 'react-i18next';
 import { ShieldAlert } from 'lucide-react';
+import { PageLoader } from '../../components/feedback/LoadingSpinner';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -18,14 +19,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   const { t } = useTranslation();
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-cream">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs font-semibold text-primary">Loading VATSALYA...</span>
-        </div>
-      </div>
-    );
+    return <PageLoader text="Loading VATSALYA…" />;
   }
 
   // Not authenticated

@@ -57,7 +57,9 @@ export const LoginPage: React.FC = () => {
       }
 
       // Route based on role
-      if (profile.role === 'coordinator' || profile.role === 'admin') {
+      if (profile.role === 'admin') {
+        navigate('/admin');
+      } else if (profile.role === 'coordinator') {
         navigate('/coord');
       } else {
         navigate('/app');
@@ -197,6 +199,18 @@ export const LoginPage: React.FC = () => {
               >
                 <span>Pending Volunteer (Ramesh) • Pending State</span>
                 <span className="text-[10px] font-mono text-ink-muted">pending@demo.example</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  loginAsDemo('admin');
+                  navigate('/admin');
+                }}
+                className="w-full py-2.5 px-3 rounded-xl border border-danger/20 bg-danger/5 hover:bg-danger/10 text-danger text-xs font-bold flex items-center justify-between transition-colors min-h-[44px]"
+              >
+                <span>Admin (Anand) • System Admin Panel</span>
+                <span className="text-[10px] font-mono text-danger font-semibold">admin@demo.example</span>
               </button>
             </div>
           </div>

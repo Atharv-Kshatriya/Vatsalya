@@ -17,6 +17,7 @@ import '@fontsource/noto-sans-devanagari/700.css';
 import '@fontsource/kalam/400.css';
 
 import { AuthProvider } from './features/auth/AuthContext';
+import { ErrorBoundary } from './components/feedback/ErrorBoundary';
 import './styles/global.css';
 import './lib/i18n';
 
@@ -31,10 +32,13 @@ const queryClient = new QueryClient({
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <RouterProvider router={router} />
-      </AuthProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <RouterProvider router={router} />
+        </AuthProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   </React.StrictMode>
 );
+

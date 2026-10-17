@@ -35,6 +35,7 @@ import { FeaturesPage } from '../pages/FeaturesPage';
 import { ResourcesPage } from '../pages/ResourcesPage';
 import { PartnerRegisterPage } from '../pages/PartnerRegisterPage';
 import { PartnerDashboardPage } from '../pages/PartnerDashboardPage';
+import { AdminPage } from '../pages/AdminPage';
 
 export const router = createBrowserRouter([
   {
@@ -68,6 +69,14 @@ export const router = createBrowserRouter([
   {
     path: '/partner/dashboard',
     element: <PartnerDashboardPage />,
+  },
+  {
+    path: '/admin',
+    element: (
+      <ProtectedRoute allowedRoles={['admin']}>
+        <AdminPage />
+      </ProtectedRoute>
+    ),
   },
   {
     path: '/about',
