@@ -141,7 +141,7 @@ create policy "Public can submit partner referrals" on partner_referrals
 -- 4. Volunteer Certificates Table
 create table if not exists volunteer_certificates (
   id uuid primary key default gen_random_uuid(),
-  cert_code text not null unique default upper(encode(gen_random_bytes(6), 'hex')),
+  cert_code text not null unique default upper(encode(extensions.gen_random_bytes(6), 'hex')),
   volunteer_id uuid not null references profiles(id) on delete cascade,
   hours_logged numeric(6,1) not null default 0,
   sessions_completed int not null default 0,

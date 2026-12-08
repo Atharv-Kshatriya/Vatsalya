@@ -26,7 +26,11 @@
     "groups": "Groups",
     "content": "Content",
     "urgent": "Urgent",
-    "sync": "Sync"
+    "sync": "Sync",
+    "attendance": "Attendance",
+    "overview": "Overview",
+    "dutySheet": "Duty Sheet",
+    "volunteerAttendance": "Volunteer Timesheet"
   },
   "greeting": "Namaste, {{name}}. Here is your day.",
   "offline": "You are offline. Your work is saved on this phone.",
@@ -108,7 +112,7 @@
   },
   "returned": "A quick correction is needed. Tap to see the note.",
   "demo": {
-    "ribbon": "DEMO DATA — Synthetic Test Environment"
+    "ribbon": ""
   },
   "hero": {
     "connect": "Connect",

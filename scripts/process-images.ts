@@ -60,15 +60,54 @@ async function saveCornerCheck(imagePath: string, label: string) {
 }
 
 async function processHero() {
-  console.log('\n--- Processing hero-main.png -> hero-wide and hero-mobile ---');
-  const srcPath = path.join(ASSETS_SRC, 'hero-main.png');
-  const meta = await sharp(srcPath).metadata();
-  if (!meta.width || !meta.height) throw new Error('Could not read hero-main.png');
+  console.log('\n--- Processing Joyful Schoolchildren in Rural India.png -> hero-wide and hero-mobile ---');
+  let srcPath = path.resolve('Joyful Schoolchildren in Rural India.png');
+  if (!fs.existsSync(srcPath)) {
+    srcPath = path.join(ASSETS_SRC, 'Joyful Schoolchildren in Rural India.png');
+  }
+  if (!fs.existsSync(srcPath)) {
+    srcPath = path.join(ASSETS_SRC, 'hero-main.png');
+  }
 
-  // CROP A "wide": remove bottom 12% (keep y 0 to 1295), width 2854, height 1295 (ratio 2.204)
-  const cropAW = 2854;
-  const cropAH = 1295;
-  const cropABuf = await sharp(srcPath).extract({ left: 0, top: 0, width: cropAW, height: cropAH }).png().toBuffer();
+  const meta = await sharp(srcPath).metadata();
+  if (!meta.width || !meta.height) throw new Error('Could not read hero image: ' + srcPath);
+  console.log(`Using source image: ${path.basename(srcPath)} (${meta.width}x${meta.height}, alpha: ${meta.hasAlpha})`);
+
+  // Target wide aspect ratio matching desktop CSS: 2854 / 1295 ≈ 2.20386
+  const targetRatio = 2854 / 1295;
+  let cropAW = meta.width;
+  let cropAH = Math.round(cropAW / targetRatio);
+  if (cropAH > meta.height) {
+    cropAH = meta.height;
+    cropAW = Math.round(cropAH * targetRatio);
+  }
+  const cropALeft = Math.round((meta.width - cropAW) / 2);
+  const cropATop = 0; // Keep top so flying birds and children's heads are preserved
+
+  console.log(`CROP A "wide": ${cropAW}x${cropAH} starting at (${cropALeft}, ${cropATop})`);
+  const extractedA = await sharp(srcPath)
+    .extract({ left: cropALeft, top: cropATop, width: cropAW, height: cropAH })
+    .png()
+    .toBuffer();
+
+  // Create subtle warm sky gradient matching the landing page background (#FFF9EF -> #FFF6E8 -> #FFF3DE)
+  const svgSkyA = Buffer.from(`
+    <svg width="${cropAW}" height="${cropAH}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF9EF" />
+          <stop offset="65%" stop-color="#FFF6E8" />
+          <stop offset="100%" stop-color="#FFF3DE" />
+        </linearGradient>
+      </defs>
+      <rect width="${cropAW}" height="${cropAH}" fill="url(#skyA)" />
+    </svg>
+  `);
+  const bgA = await sharp(svgSkyA).png().toBuffer();
+  const cropABuf = await sharp(bgA)
+    .composite([{ input: extractedA }])
+    .png()
+    .toBuffer();
 
   // Wide sizes and budgets: 960w <= 70 KB, 1440w <= 120 KB, 1920w <= 180 KB, 2560w <= 280 KB
   const wideSizes: { w: number; budgetAvif: number }[] = [
@@ -111,7 +150,7 @@ async function processHero() {
     await logOutput(webpPath, budgetWebp);
   }
 
-  // Progressive JPEG: hero-wide-1440.jpg (quality 78)
+  // Progressive JPEG: hero-wide-1440.jpg
   const jpg1440Path = path.join(HERO_DIR, 'hero-wide-1440.jpg');
   const h1440 = Math.round((1440 * cropAH) / cropAW);
   await sharp(cropABuf)
@@ -120,10 +159,35 @@ async function processHero() {
     .toFile(jpg1440Path);
   await logOutput(jpg1440Path, 200);
 
-  // CROP B "mobile" (under 768px): 3:2 crop 1942 x 1295 starting at x 456
-  const cropBW = 1942;
-  const cropBH = 1295;
-  const cropBBuf = await sharp(srcPath).extract({ left: 456, top: 0, width: cropBW, height: cropBH }).png().toBuffer();
+  // CROP B "mobile" (under 768px): 3:2 ratio centered horizontally
+  const cropBH = cropAH;
+  const cropBW = Math.min(cropAW, Math.round(cropBH * 1.5));
+  const cropBLeft = Math.round((cropAW - cropBW) / 2);
+  const cropBTop = 0;
+
+  console.log(`CROP B "mobile": ${cropBW}x${cropBH} starting at (${cropBLeft}, ${cropBTop})`);
+  const extractedB = await sharp(srcPath)
+    .extract({ left: cropBLeft, top: cropBTop, width: cropBW, height: cropBH })
+    .png()
+    .toBuffer();
+
+  const svgSkyB = Buffer.from(`
+    <svg width="${cropBW}" height="${cropBH}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF9EF" />
+          <stop offset="65%" stop-color="#FFF6E8" />
+          <stop offset="100%" stop-color="#FFF3DE" />
+        </linearGradient>
+      </defs>
+      <rect width="${cropBW}" height="${cropBH}" fill="url(#skyB)" />
+    </svg>
+  `);
+  const bgB = await sharp(svgSkyB).png().toBuffer();
+  const cropBBuf = await sharp(bgB)
+    .composite([{ input: extractedB }])
+    .png()
+    .toBuffer();
 
   // Mobile sizes and budgets: 480w <= 35 KB, 800w <= 60 KB, 1200w <= 100 KB
   const mobileSizes: { w: number; budgetAvif: number }[] = [
@@ -165,9 +229,10 @@ async function processHero() {
     await logOutput(webpPath, budgetWebp);
   }
 
-  // hero-lqip: 24px-wide blurred base64 for figure background
+  // hero-lqip: 24px-wide blurred base64 for figure background (flatten with #FFF9EF)
   const lqipBuffer = await sharp(cropABuf)
     .resize(24, Math.round((24 * cropAH) / cropAW))
+    .flatten({ background: '#FFF9EF' })
     .blur(1.5)
     .jpeg({ quality: 40 })
     .toBuffer();
@@ -182,16 +247,16 @@ async function processHero() {
   );
   console.log(`Saved hero LQIP (${heroLqipBase64.length} chars) to web/src/assets/hero-lqip.ts`);
 
-  // og-image.jpg 1200x630 (centre crop of A)
-  // Ratio 1200/630 = 1.90476. Crop width in 1295 height: 1295 * (1200/630) = 2466.67
-  const ogCropW = Math.round((cropAH * 1200) / 630); // 2467
-  const ogLeft = Math.round((cropAW - ogCropW) / 2); // 194
+  // og-image.jpg 1200x630 (centre crop of A, flattened with #FFF9EF)
+  const ogCropW = Math.min(cropAW, Math.round((cropAH * 1200) / 630));
+  const ogLeft = Math.round((cropAW - ogCropW) / 2);
   const ogPath1 = path.join(HERO_DIR, 'og-image.jpg');
   const ogPath2 = path.join(PUBLIC_DIR, 'og-image.jpg');
 
   const ogBuf = await sharp(srcPath)
     .extract({ left: ogLeft, top: 0, width: ogCropW, height: cropAH })
     .resize(1200, 630)
+    .flatten({ background: '#FFF9EF' })
     .jpeg({ quality: 80, progressive: true })
     .toBuffer();
 

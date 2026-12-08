@@ -153,15 +153,15 @@ export const LoginPage: React.FC = () => {
           <div className="mt-6 pt-5 border-t border-line space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-ink uppercase tracking-wider text-[11px]">
-                Instant Demo Access
+                Quick Portal Access
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-peach text-accent-text font-bold">
-                DEMO MODE
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-mint text-primary font-bold">
+                PORTAL ROLES
               </span>
             </div>
 
             <p className="text-[11px] text-ink-muted leading-relaxed">
-              Explore VATSALYA immediately using one of the pre-configured synthetic demo roles:
+              Select an account role below to access the corresponding portal directly:
             </p>
 
             <div className="grid grid-cols-1 gap-2 pt-1">

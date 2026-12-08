@@ -36,6 +36,8 @@ import { ResourcesPage } from '../pages/ResourcesPage';
 import { PartnerRegisterPage } from '../pages/PartnerRegisterPage';
 import { PartnerDashboardPage } from '../pages/PartnerDashboardPage';
 import { AdminPage } from '../pages/AdminPage';
+import { ChildrenAttendancePage } from '../pages/ChildrenAttendancePage';
+import { CoordinatorAttendancePage } from '../pages/CoordinatorAttendancePage';
 
 export const router = createBrowserRouter([
   {
@@ -151,6 +153,10 @@ export const router = createBrowserRouter([
         element: <ChildrenListPage />,
       },
       {
+        path: 'attendance',
+        element: <ChildrenAttendancePage />,
+      },
+      {
         path: 'children/new',
         element: <NewChildPage />,
       },
@@ -211,6 +217,10 @@ export const router = createBrowserRouter([
       {
         path: 'volunteers',
         element: <CoordinatorVolunteersPage />,
+      },
+      {
+        path: 'attendance',
+        element: <CoordinatorAttendancePage />,
       },
       {
         path: 'groups',

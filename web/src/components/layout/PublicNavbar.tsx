@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../features/auth/AuthContext';
 import { PhoneCall, Globe, Menu, X, ArrowRight } from 'lucide-react';
 
 export const PublicNavbar: React.FC = () => {
   const { t, i18n } = useTranslation();
   const location = useLocation();
+  const { user, profile } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const toggleLanguage = () => {
@@ -20,6 +22,7 @@ export const PublicNavbar: React.FC = () => {
     { name: t('nav.volunteers', 'For Volunteers'), path: '/for-volunteers' },
     { name: t('nav.partners', 'For Partners'), path: '/partners' },
     { name: t('nav.resources', 'Resources'), path: '/resources' },
+    { name: t('nav.admin', 'Admin'), path: '/admin' },
   ];
 
   return (
@@ -120,23 +123,42 @@ export const PublicNavbar: React.FC = () => {
               <span>{i18n.language === 'mr' ? 'मर' : 'EN'}</span>
             </button>
 
-            {/* Outlined Login Pill: 108x44 on desktop, compact on mobile */}
-            <Link
-              to="/login"
-              className="px-3 sm:w-[108px] h-[38px] sm:h-[44px] rounded-full border-2 border-[var(--color-primary)] text-[var(--color-primary)] font-semibold text-xs sm:text-sm hover:bg-[var(--tint-mint)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] flex items-center justify-center"
-            >
-              {t('nav.login', 'Login')}
-            </Link>
+            {/* If logged in: Portal Button, otherwise Login and Apply pills */}
+            {user && profile ? (
+              <Link
+                to={profile.role === 'admin' ? '/admin' : profile.role === 'coordinator' ? '/coord' : '/app'}
+                className="px-3.5 sm:px-4 h-[38px] sm:h-[44px] rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-semibold text-xs sm:text-sm shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] flex items-center gap-1.5"
+              >
+                <span>
+                  {profile.role === 'admin'
+                    ? 'Admin Panel'
+                    : profile.role === 'coordinator'
+                    ? 'Coordinator Portal'
+                    : 'Volunteer Portal'}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            ) : (
+              <>
+                {/* Outlined Login Pill: 108x44 on desktop, compact on mobile */}
+                <Link
+                  to="/login"
+                  className="px-3 sm:w-[108px] h-[38px] sm:h-[44px] rounded-full border-2 border-[var(--color-primary)] text-[var(--color-primary)] font-semibold text-xs sm:text-sm hover:bg-[var(--tint-mint)] transition-colors focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] flex items-center justify-center"
+                >
+                  {t('nav.login', 'Login')}
+                </Link>
 
-            {/* Filled Get Started Pill: 128x44 */}
-            <Link
-              to="/apply"
-              aria-label="Get started: apply as a volunteer"
-              className="hidden sm:flex w-[128px] h-[44px] rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-semibold text-sm shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] items-center justify-center gap-1 group"
-            >
-              <span>{t('nav.getStarted', 'Get Started')}</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
+                {/* Filled Get Started Pill: 128x44 */}
+                <Link
+                  to="/apply"
+                  aria-label="Get started: apply as a volunteer"
+                  className="hidden sm:flex w-[128px] h-[44px] rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-white font-semibold text-sm shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] items-center justify-center gap-1 group"
+                >
+                  <span>{t('nav.getStarted', 'Get Started')}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </>
+            )}
 
             {/* Mobile menu hamburger toggle below 1100px */}
             <button

@@ -70,7 +70,12 @@ export const HomePage: React.FC = () => {
           <figure
             className="hero__art"
             aria-hidden="true"
-            style={{ backgroundImage: `url(${HERO_LQIP})` }}
+            style={{
+              backgroundImage: `url(${HERO_LQIP})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }}
           >
             <picture>
               <source
@@ -97,10 +102,10 @@ export const HomePage: React.FC = () => {
               />
               <img
                 src="/images/hero/hero-wide-1440.jpg"
-                width="2854"
-                height="1295"
+                width="1746"
+                height="792"
                 alt=""
-                fetchPriority="high"
+                {...({ fetchpriority: 'high' } as any)}
                 decoding="async"
               />
             </picture>

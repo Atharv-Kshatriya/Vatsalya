@@ -1,7 +1,7 @@
 # VATSALYA Deployment Guide
 
 ## 1. Supabase Cloud Configuration
-- **Region**: India region (e.g. `ap-south-1` Mumbai) for data localization under DPDP Act.
+- **Demo project region**: Mumbai (`ap-south-1`). Region selection is a data-location choice, not a substitute for legal review.
 - Apply migrations:
   ```bash
   supabase db push
@@ -17,7 +17,38 @@
   ```
 - Configure Webhook on `urgent_concerns` `INSERT` calling `notify-urgent` with `WEBHOOK_SECRET`.
 
-## 2. Frontend Hosting (Cloudflare Pages / Vercel)
+## 2. Frontend Hosting (Netlify)
+
+The repository root contains `netlify.toml`; connect the Git repository to Netlify
+and use the repository root as the base directory. Netlify will install the pnpm
+workspace, run the configured build, and publish `web/dist`. The Vite build copies
+`web/public/_redirects` (SPA fallback) and `web/public/_headers` (security headers)
+into the publish directory.
+
+- **Build command**: `pnpm --filter web build`
+- **Publish directory**: `web/dist`
+- **Node version**: 20 (configured in `netlify.toml`)
+- **Environment variables** (Netlify Site configuration → Environment variables):
+  - `VITE_SUPABASE_URL`: Supabase project URL
+  - `VITE_SUPABASE_ANON_KEY`: Supabase anon public key
+  - `VITE_DEMO_MODE`: `true` for the synthetic demo; `false` for an approved pilot
+
+Set the deployed Netlify URL as an allowed redirect URL in Supabase Auth before
+using login links. Do not add service-role keys or other server secrets as `VITE_`
+variables. Netlify deploys a static frontend only; Supabase remains a separately
+hosted backend.
+
+### Netlify deployment checklist
+
+1. Import this Git repository into the intended Netlify team/site, with the root as base.
+2. Add the three `VITE_` variables above using the intended Supabase project values.
+3. Deploy and confirm the production URL, SPA deep links, and Supabase Auth redirects.
+
+Netlify site creation and the first deploy must be completed from an authenticated
+Netlify account. No Netlify CLI or connected Netlify account is available in this
+workspace session.
+
+## 3. Existing Frontend Hosting (Cloudflare Pages / Vercel)
 - **Framework Preset**: Vite
 - **Build Command**: `pnpm --filter web build`
 - **Output Directory**: `web/dist`
@@ -26,14 +57,26 @@
   - `VITE_SUPABASE_ANON_KEY`: Supabase anon public key
   - `VITE_DEMO_MODE`: `true` for demo environment, `false` for live pilot.
 
-## 3. Production Deployment Status
-- **Primary Clean URL**: [https://vatsalya-lite.vercel.app](https://vatsalya-lite.vercel.app)
-- **Alternate Clean URL**: [https://vatsalya2.vercel.app](https://vatsalya2.vercel.app)
+## 4. Existing Production Deployment Status
+- **Production URL**: [https://vatalya20.vercel.app](https://vatalya20.vercel.app)
 - **Deployment Target**: Vercel (Production)
-- **Headers & CSP**: Configured via `web/vercel.json` and `web/public/_headers`
+- **Headers & CSP**: Configured via root `vercel.json`; Cloudflare Pages uses `web/public/_headers`
 - **PWA Service Worker**: Active and caching app shell offline.
 
-## 4. Application Routes (Complete)
+### Current deployment readiness
+
+The frontend is deployed to Vercel and configured to use Supabase project `zimgkctvxqiirgzkpsxh` in Mumbai (`ap-south-1`) in demo mode. The project has the application schema and synthetic curriculum. Keep demo mode on and use synthetic data only. The pilot must use a separate Supabase project with `VITE_DEMO_MODE=false`, created after safeguarding, legal, translation and backup-review gates are complete.
+
+The hosted database has migrations through `0006_urgent_automation.sql`, 16 skills, 39 synthetic lessons, and both Edge Functions. The urgent insert webhook and ten-minute escalation are wired through `pg_net`, `pg_cron`, and Supabase Vault. SMS delivery remains log-only until an SMS provider is selected and implemented.
+
+Deployment setup and follow-up:
+
+1. This demo is published at the Production URL above. Vercel Production contains the Supabase URL, anon key, and `VITE_DEMO_MODE=true`.
+2. Supabase Auth uses the deployed URL and its exact redirect allowlist.
+3. Create a separate pilot Supabase project after the human TODO gates; bootstrap its admin and configure the frontend with `VITE_DEMO_MODE=false` before any real-family pilot.
+4. Configure an SMS provider before expecting external safeguarding alerts; current notifications are recorded in the app as log-only.
+
+## 5. Application Routes (Complete)
 
 ### Public Routes
 | Path | Page |
@@ -86,7 +129,7 @@
 |---|---|
 | `/admin` | Admin Panel (Users, Villages, Lessons, Settings) |
 
-## 5. 1-Click Instant Demo Access
+## 6. 1-Click Instant Demo Access
 All 4 roles have instant 1-click demo buttons on the login page:
 - **Volunteer** → `savitri.gaikwad@demo.example` → `/app`
 - **Coordinator** → `coordinator@demo.example` → `/coord`
@@ -95,7 +138,7 @@ All 4 roles have instant 1-click demo buttons on the login page:
 
 **Direct App Link**: [https://vatsalya-lite.vercel.app/login](https://vatsalya-lite.vercel.app/login)
 
-## 6. Architecture Notes
+## 7. Architecture Notes
 - **Offline-first**: Dexie (IndexedDB) + hand-written outbox queue; all writes are idempotent UUIDs.
 - **Encryption**: WebCrypto AES-GCM for locally cached sensitive data.
 - **i18n**: English + Marathi active; Hindi placeholder in place. `TODO(human): Native Marathi review`.

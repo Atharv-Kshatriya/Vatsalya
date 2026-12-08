@@ -1,0 +1,9 @@
+[build]
+  command = "pnpm --filter web build"
+  publish = "web/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA routing and security headers are served from web/public/_redirects and
+# web/public/_headers, which Vite copies into web/dist during the build.

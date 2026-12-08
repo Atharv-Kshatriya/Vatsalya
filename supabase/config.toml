@@ -2,7 +2,7 @@ project_id = "vatsalya-lite"
 
 [api]
 port = 54321
-schemas = ["public", "storage"]
+schemas = ["public", "graphql_public"]
 extra_search_path = ["public", "extensions"]
 max_rows = 1000
 
@@ -13,8 +13,8 @@ port = 54322
 port = 54323
 
 [auth]
-site_url = "http://localhost:5173"
-additional_redirect_urls = ["https://*"]
+site_url = "https://vatalya20.vercel.app"
+additional_redirect_urls = ["https://vatalya20.vercel.app/**"]
 jwt_expiry = 3600
 enable_signup = true
 

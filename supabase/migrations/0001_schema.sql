@@ -80,7 +80,7 @@ create table children (
   home_language text,
   group_id uuid references groups(id),
   status text not null default 'active' check (status in ('active', 'moved', 'withdrawn')),
-  case_code text not null unique default upper(encode(gen_random_bytes(5), 'hex')),  -- random, non-derivable
+  case_code text not null unique default upper(encode(extensions.gen_random_bytes(5), 'hex')),  -- random, non-derivable
   created_by uuid not null default auth.uid() references profiles(id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),

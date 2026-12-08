@@ -1,6 +1,21 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 Deno.serve(async (req) => {
+  const secret = Deno.env.get('WEBHOOK_SECRET');
+  if (!secret) {
+    return new Response(JSON.stringify({ error: 'Scheduler is not configured' }), {
+      status: 503,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+  const authHeader = req.headers.get('x-webhook-secret') || req.headers.get('authorization');
+  if (authHeader !== secret && authHeader !== `Bearer ${secret}`) {
+    return new Response(JSON.stringify({ error: 'Unauthorized scheduler request' }), {
+      status: 401,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -42,9 +57,9 @@ Deno.serve(async (req) => {
       status: 200,
       headers: { 'Content-Type': 'application/json' }
     });
-  } catch (err: any) {
-    console.error('Error in escalate-urgent:', err);
-    return new Response(JSON.stringify({ error: err.message }), {
+  } catch {
+    console.error('Error in escalate-urgent');
+    return new Response(JSON.stringify({ error: 'Unable to escalate urgent concerns' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' }
     });
