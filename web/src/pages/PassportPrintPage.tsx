@@ -4,6 +4,10 @@ import QRCode from 'qrcode';
 import { supabase } from '../lib/supabase';
 import { Printer, ArrowLeft, ShieldCheck, CheckCircle2, Award, BookOpen, Hash } from 'lucide-react';
 
+// Shapes of the joined rows as PostgREST returns them for many-to-one relations.
+type JoinedVillage = { name?: string | null } | null;
+type JoinedSkill = { name_en?: string; name_mr?: string; subject?: 'reading' | 'maths' } | null;
+
 interface PassportData {
   child: {
     id: string;
@@ -36,6 +40,8 @@ export const PassportPrintPage: React.FC = () => {
 
   useEffect(() => {
     loadPassportData();
+    // Reload only when the child changes; loadPassportData only reads childId.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [childId]);
 
   const loadPassportData = async () => {
@@ -85,19 +91,22 @@ export const PassportPrintPage: React.FC = () => {
           birth_year: childRow.birth_year,
           home_language: childRow.home_language,
           case_code: childRow.case_code,
-          village_name: (childRow as any).villages?.name || 'Village A',
+          village_name: (childRow.villages as unknown as JoinedVillage)?.name || 'Village A',
         },
         levels: {
           reading: readingLvl,
           maths: mathsLvl,
         },
-        masteredSkills: (skillProgress ?? []).map((sp: any) => ({
-          id: sp.skill_id,
-          name_en: sp.skills?.name_en || sp.skill_id,
-          name_mr: sp.skills?.name_mr || sp.skills?.name_en || sp.skill_id,
-          subject: sp.skills?.subject || 'reading',
-          status: sp.status,
-        })),
+        masteredSkills: (skillProgress ?? []).map((sp) => {
+          const skill = sp.skills as unknown as JoinedSkill;
+          return {
+            id: sp.skill_id,
+            name_en: skill?.name_en || sp.skill_id,
+            name_mr: skill?.name_mr || skill?.name_en || sp.skill_id,
+            subject: skill?.subject || 'reading',
+            status: sp.status,
+          };
+        }),
         lastSessionDate: new Date().toLocaleDateString('en-GB'),
       });
     } catch {

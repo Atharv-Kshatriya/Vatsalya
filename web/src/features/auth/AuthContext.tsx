@@ -94,7 +94,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
     }
 
-    const mockUser: any = {
+    const mockUser: User = {
       id: mockProfile.id,
       email: mockEmail,
       app_metadata: {},
@@ -162,7 +162,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setProfile(parsed.profile);
         setLoading(false);
         return;
-      } catch {}
+      } catch {
+        // A corrupted saved demo session: ignore it and fall through to Supabase.
+      }
     }
 
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -228,4 +230,5 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- hook lives next to its provider
 export const useAuth = () => useContext(AuthContext);

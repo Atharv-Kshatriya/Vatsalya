@@ -55,6 +55,8 @@ export const SafeguardingConsolePage: React.FC = () => {
 
   useEffect(() => {
     fetchConcerns();
+    // Load once when the page opens; fetchConcerns only uses state setters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -76,14 +78,14 @@ export const SafeguardingConsolePage: React.FC = () => {
         console.warn('Could not query urgent_concerns:', error.message);
         loadDemoConcerns();
       } else if (data && data.length > 0) {
-        setConcerns(data as any);
+        setConcerns(data as UrgentConcern[]);
         if (!selectedConcern && data.length > 0) {
-          setSelectedConcern(data[0] as any);
+          setSelectedConcern(data[0] as UrgentConcern);
         }
       } else {
         loadDemoConcerns();
       }
-    } catch (e) {
+    } catch {
       loadDemoConcerns();
     } finally {
       setLoading(false);
@@ -150,7 +152,7 @@ export const SafeguardingConsolePage: React.FC = () => {
           },
         ]);
       } else {
-        setEvents(data as any);
+        setEvents(data as UrgentEvent[]);
       }
     } catch {
       // Ignored in fallback

@@ -24,12 +24,12 @@ export interface OutboxItem {
 
 export class VatsalyaDB extends Dexie {
   kv!: Table<{ key: string; value: string }>;
-  children!: Table<any>; // cache of own children
-  groups!: Table<any>;
-  plans!: Table<any>;
-  lessons!: Table<any>;
-  skills!: Table<any>;
-  drafts!: Table<any>; // in-progress forms
+  children!: Table<Record<string, unknown>>; // cache of own children
+  groups!: Table<Record<string, unknown>>;
+  plans!: Table<Record<string, unknown>>;
+  lessons!: Table<Record<string, unknown>>;
+  skills!: Table<Record<string, unknown>>;
+  drafts!: Table<Record<string, unknown>>; // in-progress forms
   outbox!: Table<OutboxItem, number>;
 
   constructor() {

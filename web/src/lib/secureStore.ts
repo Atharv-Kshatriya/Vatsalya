@@ -23,7 +23,7 @@ function base64ToBuffer(base64: string): ArrayBuffer {
 
 export async function initOrUnlockKey(passphrase: string): Promise<boolean> {
   const enc = new TextEncoder();
-  let saltRecord = await db.kv.get('salt');
+  const saltRecord = await db.kv.get('salt');
   let salt: Uint8Array;
 
   if (!saltRecord) {
@@ -72,7 +72,7 @@ export function lockDevice(): void {
   memoryCryptoKey = null;
 }
 
-export async function encryptPayload(data: any): Promise<string> {
+export async function encryptPayload(data: unknown): Promise<string> {
   const enc = new TextEncoder();
   const rawText = JSON.stringify(data);
 
@@ -94,7 +94,7 @@ export async function encryptPayload(data: any): Promise<string> {
   });
 }
 
-export async function decryptPayload(cipherText: string): Promise<any> {
+export async function decryptPayload<T = Record<string, unknown>>(cipherText: string): Promise<T> {
   if (!memoryCryptoKey) {
     await initOrUnlockKey('vatsalya-device-default');
   }

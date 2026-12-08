@@ -86,7 +86,7 @@ export const TeachModePage: React.FC = () => {
   useEffect(() => {
     setSecondsLeft(currentStep.minutes * 60);
     setTimerRunning(true);
-  }, [currentBlockIndex, currentStepIndex]);
+  }, [currentBlockIndex, currentStepIndex, currentStep.minutes]);
 
   useEffect(() => {
     if (!timerRunning || secondsLeft <= 0) return;
