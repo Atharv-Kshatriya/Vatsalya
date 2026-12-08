@@ -485,7 +485,7 @@ export const PartnerDashboardPage: React.FC = () => {
             </div>
             <select
               value={selectedNutrition}
-              onChange={(e) => setSelectedNutrition(e.target.value as any)}
+              onChange={(e) => setSelectedNutrition(e.target.value as typeof selectedNutrition)}
               className="px-3 py-2 rounded-xl border border-[var(--color-border)] bg-white text-xs font-semibold text-[var(--color-text)]"
             >
               <option value="all">All Tiers</option>
@@ -836,7 +836,7 @@ export const PartnerDashboardPage: React.FC = () => {
                   </label>
                   <select
                     value={newInboundData.nutritionEstimate}
-                    onChange={(e) => setNewInboundData({ ...newInboundData, nutritionEstimate: e.target.value as any })}
+                    onChange={(e) => setNewInboundData({ ...newInboundData, nutritionEstimate: e.target.value as typeof newInboundData.nutritionEstimate })}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--color-border)] bg-white text-sm"
                   >
                     <option value="Normal">Normal (Appears energetic, normal MUAC)</option>

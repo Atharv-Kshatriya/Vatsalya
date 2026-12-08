@@ -155,7 +155,7 @@ export const CoordinatorGroupsPage: React.FC = () => {
                 <label className="block text-xs font-semibold text-ink mb-1.5">Session Duration</label>
                 <select
                   value={sessionMinutes}
-                  onChange={(e) => setSessionMinutes(Number(e.target.value) as any)}
+                  onChange={(e) => setSessionMinutes(Number(e.target.value) as typeof sessionMinutes)}
                   className="w-full px-4 py-2.5 rounded-input border border-line bg-surface text-sm focus:border-primary"
                 >
                   <option value={60}>60 Minutes (Standard Daily Loop)</option>
@@ -168,7 +168,7 @@ export const CoordinatorGroupsPage: React.FC = () => {
                 <label className="block text-xs font-semibold text-ink mb-1.5">Available Materials</label>
                 <select
                   value={materials}
-                  onChange={(e) => setMaterials(e.target.value as any)}
+                  onChange={(e) => setMaterials(e.target.value as typeof materials)}
                   className="w-full px-4 py-2.5 rounded-input border border-line bg-surface text-sm focus:border-primary"
                 >
                   <option value="none">Zero-Cost (Stones, sticks, ground drawing)</option>
@@ -181,7 +181,7 @@ export const CoordinatorGroupsPage: React.FC = () => {
                 <label className="block text-xs font-semibold text-ink mb-1.5">Instruction Language</label>
                 <select
                   value={language}
-                  onChange={(e) => setLanguage(e.target.value as any)}
+                  onChange={(e) => setLanguage(e.target.value as typeof language)}
                   className="w-full px-4 py-2.5 rounded-input border border-line bg-surface text-sm focus:border-primary"
                 >
                   <option value="mr">मराठी (Marathi)</option>

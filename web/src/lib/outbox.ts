@@ -2,9 +2,11 @@ import { db, OutboxItem } from './db';
 import { encryptPayload, decryptPayload } from './secureStore';
 import { supabase } from './supabase';
 
+type OutboxRow = { id?: string; session_id?: string; child_id?: string; [key: string]: unknown };
+
 export async function enqueue(
   table: OutboxItem['table'],
-  row: any,
+  row: OutboxRow,
   priority: 0 | 1 = 1
 ): Promise<string> {
   const opId =
@@ -90,10 +92,10 @@ export async function syncNow(): Promise<{ synced: number; failed: number }> {
         });
         synced++;
       }
-    } catch (err: any) {
+    } catch (err) {
       await db.outbox.update(item.seq!, {
         tries: item.tries + 1,
-        lastError: err?.message || 'Decryption/sync error',
+        lastError: (err instanceof Error && err.message) || 'Decryption/sync error',
       });
       failed++;
     }

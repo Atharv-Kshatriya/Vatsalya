@@ -105,7 +105,7 @@ export const HomePage: React.FC = () => {
                 width="1746"
                 height="792"
                 alt=""
-                {...({ fetchpriority: 'high' } as any)}
+                {...{ fetchpriority: 'high' }}
                 decoding="async"
               />
             </picture>

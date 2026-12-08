@@ -82,7 +82,7 @@ export const ConsentStepper: React.FC<ConsentStepperProps> = ({ onConsentComplet
             </label>
             <select
               value={givenBy}
-              onChange={(e) => setGivenBy(e.target.value as any)}
+              onChange={(e) => setGivenBy(e.target.value as typeof givenBy)}
               className="w-full px-4 py-3 rounded-input border border-line bg-surface text-sm min-h-[48px] focus:border-primary"
             >
               <option value="parent">Parent</option>
@@ -113,7 +113,7 @@ export const ConsentStepper: React.FC<ConsentStepperProps> = ({ onConsentComplet
             </label>
             <select
               value={method}
-              onChange={(e) => setMethod(e.target.value as any)}
+              onChange={(e) => setMethod(e.target.value as typeof method)}
               className="w-full px-4 py-3 rounded-input border border-line bg-surface text-sm min-h-[48px] focus:border-primary"
             >
               <option value="spoken">{t('consent.spoken')}</option>
@@ -128,7 +128,7 @@ export const ConsentStepper: React.FC<ConsentStepperProps> = ({ onConsentComplet
             </label>
             <select
               value={language}
-              onChange={(e) => setLanguage(e.target.value as any)}
+              onChange={(e) => setLanguage(e.target.value as typeof language)}
               className="w-full px-4 py-3 rounded-input border border-line bg-surface text-sm min-h-[48px] focus:border-primary"
             >
               <option value="mr">मराठी (Marathi)</option>

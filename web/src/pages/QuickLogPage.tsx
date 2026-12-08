@@ -271,7 +271,7 @@ export const QuickLogPage: React.FC = () => {
                     <button
                       key={item.val}
                       type="button"
-                      onClick={() => setMood(item.val as any)}
+                      onClick={() => setMood(item.val as typeof mood)}
                       className={`flex-1 p-3 rounded-xl border text-xs font-semibold flex flex-col items-center gap-1.5 transition-all ${
                         mood === item.val
                           ? 'border-primary bg-mint text-primary shadow-sm'
