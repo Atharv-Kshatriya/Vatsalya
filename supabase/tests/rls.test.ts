@@ -156,6 +156,8 @@ let disabled: TestUser; // vetted volunteer whose account was disabled, assigned
 let applicant: TestUser; // pending volunteer a coordinator tries to activate
 let selfStarter: TestUser; // pending volunteer who tries to vet and activate themself
 let spare: TestUser; // active volunteer an admin promotes
+let climber: TestUser; // active volunteer in A who tries to promote themself
+let climberCoord: TestUser; // coordinator in A who tries to promote themself
 
 // Records in village A, created with the service role
 const consentA = randomUUID();
@@ -224,7 +226,7 @@ beforeAll(async () => {
     'villages',
   );
 
-  [coordLead, coordPlain, volA, volA2, volB, admin, pending, disabled, applicant, selfStarter, spare] =
+  [coordLead, coordPlain, volA, volA2, volB, admin, pending, disabled, applicant, selfStarter, spare, climber, climberCoord] =
     await Promise.all([
       createUser('coord-lead', { role: 'coordinator', status: 'active', safeguarding_lead: true, ...VETTED }, [villageA]),
       createUser('coord', { role: 'coordinator', status: 'active', ...VETTED }, [villageA]),
@@ -237,6 +239,8 @@ beforeAll(async () => {
       createUser('applicant', {}, [villageA]),
       createUser('self-starter', {}, [villageA]),
       createUser('spare', { status: 'active', ...VETTED }, []),
+      createUser('climber', { status: 'active', ...VETTED }, [villageA]),
+      createUser('climber-coord', { role: 'coordinator', status: 'active', ...VETTED }, [villageA]),
     ]);
 
   await setup(
@@ -433,39 +437,41 @@ describe('vetting before activation', () => {
   });
 });
 
+// These tests use their own users, so that if a guard is ever removed the promoted
+// account can't change the outcome of the other tests.
 describe('no self-promotion', () => {
   it('a volunteer cannot make themself an admin, coordinator or safeguarding lead', async () => {
-    const c = volA.client;
+    const c = climber.client;
     for (const change of [{ role: 'admin' }, { role: 'coordinator' }, { safeguarding_lead: true }]) {
       expectRaised(
-        await errorOf(c.from('profiles').update(change).eq('id', volA.id)),
+        await errorOf(c.from('profiles').update(change).eq('id', climber.id)),
         /Only an admin can change role or safeguarding lead/,
       );
     }
-    expect(await serviceRow('profiles', volA.id)).toMatchObject({ role: 'volunteer', safeguarding_lead: false });
+    expect(await serviceRow('profiles', climber.id)).toMatchObject({ role: 'volunteer', safeguarding_lead: false });
   });
 
   it('a coordinator cannot promote themself or make someone a safeguarding lead', async () => {
-    const c = coordPlain.client;
+    const c = climberCoord.client;
     expectRaised(
-      await errorOf(c.from('profiles').update({ role: 'admin' }).eq('id', coordPlain.id)),
+      await errorOf(c.from('profiles').update({ role: 'admin' }).eq('id', climberCoord.id)),
       /Only an admin can change role or safeguarding lead/,
     );
     expectRaised(
-      await errorOf(c.from('profiles').update({ safeguarding_lead: true }).eq('id', coordPlain.id)),
+      await errorOf(c.from('profiles').update({ safeguarding_lead: true }).eq('id', climberCoord.id)),
       /Only an admin can change role or safeguarding lead/,
     );
     expectRaised(
-      await errorOf(c.from('profiles').update({ safeguarding_lead: true }).eq('id', volA2.id)),
+      await errorOf(c.from('profiles').update({ safeguarding_lead: true }).eq('id', spare.id)),
       /Only an admin can change role or safeguarding lead/,
     );
-    expect(await serviceRow('profiles', coordPlain.id)).toMatchObject({ role: 'coordinator', safeguarding_lead: false });
-    expect(await serviceRow('profiles', volA2.id)).toMatchObject({ safeguarding_lead: false });
+    expect(await serviceRow('profiles', climberCoord.id)).toMatchObject({ role: 'coordinator', safeguarding_lead: false });
+    expect(await serviceRow('profiles', spare.id)).toMatchObject({ safeguarding_lead: false });
   });
 
   it('an active volunteer cannot change their own vetting record', async () => {
     expectRaised(
-      await errorOf(volA.client.from('profiles').update({ conduct_signed_at: null }).eq('id', volA.id)),
+      await errorOf(climber.client.from('profiles').update({ conduct_signed_at: null }).eq('id', climber.id)),
       /Only a coordinator or admin can change status or vetting/,
     );
   });
