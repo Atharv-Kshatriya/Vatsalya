@@ -209,7 +209,14 @@ pnpm test:rls
 pnpm test:e2e
 ```
 
-The RLS and end-to-end suites may require a running/configured Supabase environment and browser dependencies. These commands are provided as developer workflows; a passing local check is not a substitute for a security review before handling real data.
+`pnpm test:rls` runs against the local stack from `supabase start`. It creates its own villages and test users, signs in as each role, and fails if the database is unreachable. It needs the local keys in the environment:
+
+```bash
+eval "$(supabase status -o env | grep -E '^[A-Z_]+=')"
+SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" pnpm test:rls
+```
+
+The end-to-end suite needs browser dependencies (`pnpm --filter web exec playwright install chromium`). These commands are provided as developer workflows; a passing local check is not a substitute for a security review before handling real data.
 
 ## Deployment overview
 

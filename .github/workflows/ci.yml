@@ -18,7 +18,21 @@ jobs:
       - run: pnpm test            # unit and contrast tests
       - uses: supabase/setup-cli@v1
       - run: supabase start
-      - run: pnpm test:rls        # supabase/tests/rls.test.ts
+      - name: Export local Supabase URL and keys for the RLS tests
+        run: |
+          supabase status -o env | grep -E '^[A-Z_]+=' > "$RUNNER_TEMP/supabase.env"
+          set -a
+          . "$RUNNER_TEMP/supabase.env"
+          set +a
+          : "${API_URL:?supabase status did not report API_URL}"
+          : "${ANON_KEY:?supabase status did not report ANON_KEY}"
+          : "${SERVICE_ROLE_KEY:?supabase status did not report SERVICE_ROLE_KEY}"
+          {
+            echo "SUPABASE_URL=$API_URL"
+            echo "SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+          } >> "$GITHUB_ENV"
+      - run: pnpm test:rls        # supabase/tests/rls.test.ts, fails if the database is unreachable
       - run: pnpm --filter web build
       - name: No secrets in the bundle
         run: "! grep -R \"service_role\" web/dist"
